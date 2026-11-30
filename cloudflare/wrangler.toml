@@ -1,0 +1,8 @@
+name = "assamimuzaki-edge"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+routes = [
+  { pattern = "assamimuzaki.work/*", zone_name = "assamimuzaki.work" },
+  { pattern = "www.assamimuzaki.work/*", zone_name = "assamimuzaki.work" },
+]

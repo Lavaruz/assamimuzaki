@@ -64,3 +64,10 @@ Setelah domain aktif: daftarkan `assamimuzaki.work` di [Google Search Console](h
 ## Deploy
 
 **GitHub Pages:** Settings → Pages → Deploy from branch `main`, folder root. `CNAME` sudah berisi domain. Di DNS: 4 record `A` untuk `@` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153, dan `CNAME` `www` → `lavaruz.github.io`. Aktifkan "Enforce HTTPS".
+
+## Agent readiness
+
+- `robots.txt` declares Content Signals: `search=yes, ai-input=yes, ai-train=no`.
+- `index.md` (the whole site as Markdown) and `llms.txt` are built by `node scripts/build-agent-files.mjs` and rebuilt by the YouTube data workflow.
+- `.well-known/api-catalog` (RFC 9727) and `openapi.json` describe the one data feed, `data/youtube.json`.
+- GitHub Pages cannot set headers, so `cloudflare/worker.js` adds the homepage `Link` headers, answers `Accept: text/markdown` with `index.md`, and serves the catalog as `application/linkset+json`. Deploy it with `npx wrangler deploy` from `cloudflare/` (the DNS records must be proxied).
