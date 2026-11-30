@@ -1,0 +1,29 @@
+# Assami Muzaki
+
+> Assami Muzaki, S.Kom: product builder behind Gatera, an OS for wedding organizers, and a gaming YouTuber with 14K+ subscribers. Projects and media kit.
+
+Portfolio of Assami Muzaki, an Indonesian product builder (founder of Gatera, an operating system for wedding organizers) and a gaming YouTuber with 14K+ subscribers. The site is bilingual (English by default, Indonesian through its EN/ID switch) and has two modes.
+
+## Pages
+
+- [Full site as Markdown](https://assamimuzaki.work/index.md): every section of both modes in one document
+- [Product Builder](https://assamimuzaki.work/?mode=builder): Gatera, other projects, process and toolkit
+- [Content Creator and media kit](https://assamimuzaki.work/?mode=creator): channel numbers, audience, top videos and rate card
+
+## Projects
+
+- [Gatera](https://gatera.id): One place for everything a wedding organizer does: quotations, invoices, MoUs, vendor budgets, run of show, seating plans, guest lists, a couple portal and an on-the-day field mode. Shipped on the web and as an Android app.
+- [Gnome, Line & Sinker](https://gnome.assamimuzaki.work): A chill fishing game that plays right in the browser, with upgrades, bosses and a sea that gets stranger the deeper you go.
+- [Melon Editor](https://editor.melongaming.com/): A no-code game editor in the browser, built on the open-source melonJS engine. I built the editor.
+- [Nova](https://www.hashmicro.com/): Nova is the ERP app of HashMicro, an ERP software company from Singapore. I worked on it with the HashMicro team.
+
+## Data
+
+- [YouTube channel data](https://assamimuzaki.work/data/youtube.json): JSON, refreshed every 6 hours (subscribers, lifetime views, top videos)
+- [API catalog](https://assamimuzaki.work/.well-known/api-catalog): RFC 9727 linkset describing the data feed
+
+## Contact
+
+- Product work: halo@assamimuzaki.work
+- Brand partnerships: assamimuzaki.business@gmail.com
+- [YouTube](https://www.youtube.com/@assamimuzaki) · [LinkedIn](https://www.linkedin.com/in/assami-muzaki-1b2003191) · [Instagram](https://www.instagram.com/assamimuzaki)
