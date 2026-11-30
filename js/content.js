@@ -2,6 +2,7 @@
  * Semua isi halaman ada di sini — ubah teks tanpa menyentuh kode lain.
  * Setiap teks punya versi { id, en }. Bahasa default: English.
  *
+ * Dua mode: "builder" (Product Builder) dan "creator" (Content Creator).
  * DRAFT = true menampilkan pita kecil "draf". Sekarang false.
  */
 export const DRAFT = false;
@@ -19,73 +20,179 @@ export const PROFILE = {
   codingSince: 2021,
 };
 
+export const MODES = ["builder", "creator"];
+
 export const T = {
-  nav: {
-    about: { id: "Tentang", en: "About" },
-    projects: { id: "Karya", en: "Work" },
-    creator: { id: "Konten", en: "Content" },
-    contact: { id: "Kontak", en: "Contact" },
+  ui: {
+    switchLabel: { id: "Lihat Assami sebagai", en: "See Assami as" },
+    modes: {
+      builder: {
+        name: "Product Builder",
+        short: "Builder",
+        hint: { id: "Aplikasi & produk", en: "Apps & products" },
+      },
+      creator: {
+        name: "Content Creator",
+        short: "Creator",
+        hint: { id: "YouTube & gaming", en: "YouTube & gaming" },
+      },
+    },
+    switched: {
+      builder: { id: "Mode Product Builder", en: "Product Builder mode" },
+      creator: { id: "Mode Content Creator", en: "Content Creator mode" },
+    },
     cta: { id: "Ajak ngobrol", en: "Let's talk" },
   },
-  hero: {
-    status: { id: "Terbuka untuk kolaborasi brand & proyek produk", en: "Open to brand collabs & product projects" },
-    role: { id: "Content Creator & Product Builder", en: "Content Creator & Product Builder" },
-    lead: {
-      id: "Saya membuat video gaming untuk 14 ribu subscriber di YouTube, dan membangun Gatera, aplikasi untuk wedding organizer, dari ide sampai rilis. Dua-duanya soal satu hal: membuat sesuatu yang orang mau tonton, dan pakai, lagi.",
-      en: "I make gaming videos for 14 thousand subscribers on YouTube, and I build Gatera, an app for wedding organizers, from idea to release. Both come down to one thing: making something people want to watch, and use, again.",
-    },
-    cta1: { id: "Lihat karya saya", en: "See my work" },
-    cta2: { id: "Tonton di YouTube", en: "Watch on YouTube" },
-    scroll: { id: "Gulir", en: "Scroll" },
+  nav: {
+    builder: [
+      { href: "#b-about", t: { id: "Tentang", en: "About" } },
+      { href: "#b-gatera", t: { id: "Gatera", en: "Gatera" } },
+      { href: "#b-process", t: { id: "Cara kerja", en: "Process" } },
+      { href: "#contact", t: { id: "Kontak", en: "Contact" } },
+    ],
+    creator: [
+      { href: "#c-channel", t: { id: "Channel", en: "Channel" } },
+      { href: "#c-videos", t: { id: "Video", en: "Videos" } },
+      { href: "#c-formats", t: { id: "Format", en: "Formats" } },
+      { href: "#contact", t: { id: "Kolaborasi", en: "Collab" } },
+    ],
   },
-  stats: [
-    { n: "14K+", id: "subscriber YouTube", en: "YouTube subscribers" },
-    { n: "345K", id: "tayangan dalam 28 hari", en: "views in 28 days" },
-    { n: "4", id: "aplikasi dalam satu produk, Gatera", en: "apps in one product, Gatera" },
-  ],
-  about: {
-    eyebrow: { id: "Tentang saya", en: "About me" },
-    title: {
-      id: "Saya membuat dua hal: video yang ditonton sampai habis, dan aplikasi yang dipakai tiap hari.",
-      en: "I make two things: videos people watch to the end, and apps people use every day.",
+  hero: {
+    builder: {
+      status: { id: "Terbuka untuk proyek produk", en: "Open to product projects" },
+      role: "Product Builder",
+      lead: {
+        id: "Saya mengubah masalah nyata menjadi aplikasi yang dipakai setiap hari. Gatera, platform untuk wedding organizer, saya rancang, tulis kodenya, dan rilis sendiri: web dan Android, dari ide sampai di tangan pengguna.",
+        en: "I turn real problems into apps people use every day. I designed, coded and shipped Gatera, a platform for wedding organizers, on my own: web and Android, from idea to the people using it.",
+      },
+      cta1: { id: "Lihat Gatera", en: "See Gatera" },
+      cta2: { id: "Diskusikan produk", en: "Talk about a product" },
+      stats: [
+        { n: "4", id: "aplikasi, satu rilis", en: "apps, one release" },
+        { n: "100+", id: "spesifikasi produk tertulis", en: "written product specs" },
+        { n: "1", id: "orang, ide sampai rilis", en: "person, idea to launch" },
+      ],
+      tag: { k: "Founder, Gatera", v: { id: "Desain · kode · rilis", en: "Design · code · ship" } },
     },
-    body: [
-      {
-        id: "Saya Assami. Saya lulus dari pesantren tanpa pernah mengoperasikan komputer, lalu belajar coding 30 menit sehari sampai menyelesaikan S.Kom Teknik Informatika. Sejak itu saya lebih suka membuat sesuatu sendiri daripada menunggu orang lain membuatnya.",
-        en: "I'm Assami. I left an Islamic boarding school without ever having used a computer, then coded 30 minutes a day until I finished a degree in Informatics. Since then I'd rather make something myself than wait for someone else to.",
+    creator: {
+      status: { id: "Terbuka untuk kolaborasi brand", en: "Open to brand collabs" },
+      role: "Content Creator",
+      lead: {
+        id: "Saya membuat video gaming berbahasa Indonesia dengan maskot unicorn yang selalu kebingungan. Tantangan absurd, gacha, dan strategi, dalam video panjang yang ditonton sampai habis oleh 14 ribu subscriber.",
+        en: "I make Indonesian-language gaming videos fronted by a permanently confused unicorn. Absurd challenges, gacha and strategy, in long videos that 14 thousand subscribers watch to the end.",
       },
-      {
-        id: "Di YouTube, saya bercerita lewat game dengan maskot unicorn yang kebingungan, dari ide, rekaman, edit, sampai thumbnail. Di luar kamera, saya membangun Gatera: produk yang saya rancang, tulis kodenya, dan rilis sendiri untuk wedding organizer di Indonesia.",
-        en: "On YouTube, I tell stories through games with a permanently confused unicorn, from idea and recording to edit and thumbnail. Off camera, I build Gatera: a product I design, code and ship myself for wedding organizers in Indonesia.",
+      cta1: { id: "Tonton di YouTube", en: "Watch on YouTube" },
+      cta2: { id: "Ajak kolaborasi", en: "Pitch a collab" },
+      stats: [
+        { n: "14K+", id: "subscriber", en: "subscribers" },
+        { n: "345K", id: "tayangan / 28 hari", en: "views / 28 days" },
+        { n: "22:45", id: "rata-rata durasi tonton", en: "average view duration" },
+      ],
+      tag: { k: "@AssamiMuzaki", v: { id: "Di YouTube sejak 2016", en: "On YouTube since 2016" } },
+    },
+  },
+  builder: {
+    about: {
+      eyebrow: { id: "Tentang saya", en: "About me" },
+      title: {
+        id: "Saya lebih suka membuat sesuatu sendiri daripada menunggu orang lain membuatnya.",
+        en: "I'd rather build the thing myself than wait for someone else to.",
       },
-      {
-        id: "Keduanya mengajari hal yang sama dari dua sisi: rebut perhatian di detik pertama, lalu beri orang alasan untuk tetap tinggal.",
-        en: "Both teach the same lesson from two sides: earn attention in the first second, then give people a reason to stay.",
-      },
-    ],
-    pillars: [
-      {
-        k: { id: "Content creator", en: "Content creator" },
-        v: {
-          id: "Video gaming berbahasa Indonesia, dikerjakan sendiri dari ide sampai thumbnail.",
-          en: "Indonesian-language gaming videos, made solo from idea to thumbnail.",
+      body: [
+        {
+          id: "Saya Assami. Saya lulus dari pesantren tanpa pernah mengoperasikan komputer, lalu belajar coding 30 menit sehari sampai menyelesaikan S.Kom Teknik Informatika.",
+          en: "I'm Assami. I left an Islamic boarding school without ever having used a computer, then coded 30 minutes a day until I finished a degree in Informatics.",
         },
-      },
-      {
-        k: { id: "Product builder", en: "Product builder" },
-        v: {
-          id: "Dari masalah pengguna ke aplikasi yang rilis: desain, kode, dan peluncuran.",
-          en: "From a user's problem to a shipped app: design, code and launch.",
+        {
+          id: "Sekarang saya membangun produk dari ujung ke ujung: duduk dengan pengguna, menulis spesifikasi, merancang layarnya, menulis kodenya, dan merilisnya. Satu kepala memegang semuanya, jadi tidak ada yang hilang di antara desain dan kode.",
+          en: "Now I build products end to end: sitting with users, writing the spec, designing the screens, writing the code and shipping it. One head holds all of it, so nothing gets lost between design and code.",
         },
-      },
-      {
-        k: { id: "Satu pelajaran", en: "One lesson" },
-        v: {
-          id: "Penonton dan pengguna sama-sama pergi kalau tidak ada alasan untuk tinggal.",
-          en: "Viewers and users both leave when there's no reason to stay.",
+      ],
+      pillars: [
+        {
+          k: { id: "Desain", en: "Design" },
+          v: {
+            id: "Alur, layar, dan kata-kata, ditulis untuk orang yang memakainya.",
+            en: "Flows, screens and words, written for the people using them.",
+          },
         },
+        {
+          k: { id: "Kode", en: "Code" },
+          v: {
+            id: "Frontend, backend, database, dan aplikasi Android, satu basis kode.",
+            en: "Frontend, backend, database and an Android app, one codebase.",
+          },
+        },
+        {
+          k: { id: "Rilis", en: "Ship" },
+          v: {
+            id: "Deploy sendiri, ukur, dan perbaiki dari apa yang dipakai.",
+            en: "Deployed myself, measured, and improved from what gets used.",
+          },
+        },
+      ],
+    },
+    process: {
+      eyebrow: { id: "Cara kerja", en: "Process" },
+      title: { id: "Dari obrolan dengan pengguna sampai rilis.", en: "From a conversation with users to a release." },
+      steps: [
+        {
+          k: { id: "Dengar masalahnya", en: "Hear the problem" },
+          v: {
+            id: "Duduk dengan wedding organizer, lihat spreadsheet dan grup WhatsApp mereka, catat di mana pekerjaan macet.",
+            en: "Sit with wedding organizers, look at their spreadsheets and WhatsApp groups, and note where the work gets stuck.",
+          },
+        },
+        {
+          k: { id: "Tulis spesifikasinya", en: "Write the spec" },
+          v: {
+            id: "Setiap fitur dimulai dari dokumen: masalah, keputusan, dan apa yang sengaja tidak dibuat. Gatera punya lebih dari 100.",
+            en: "Every feature starts as a document: the problem, the decisions and what is deliberately left out. Gatera has more than 100.",
+          },
+        },
+        {
+          k: { id: "Rancang & bangun", en: "Design & build" },
+          v: {
+            id: "Layar, API, dan database dibangun bersama, jadi aturan yang dijanjikan desain benar-benar ditegakkan server.",
+            en: "Screens, API and database are built together, so every rule the design promises is enforced by the server.",
+          },
+        },
+        {
+          k: { id: "Rilis & ukur", en: "Ship & measure" },
+          v: {
+            id: "Rilis kecil, sering, ke web dan Android sekaligus, lalu perbaiki dari cara orang benar-benar memakainya.",
+            en: "Small, frequent releases to web and Android at once, then improve from how people actually use it.",
+          },
+        },
+      ],
+    },
+    toolkit: {
+      eyebrow: { id: "Perkakas", en: "Toolkit" },
+      title: { id: "Yang saya pakai untuk membangun.", en: "What I build with." },
+      groups: [
+        { k: { id: "Frontend", en: "Frontend" }, items: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Three.js"] },
+        { k: { id: "Backend", en: "Backend" }, items: ["Node.js", "Express", "Sequelize", "PostgreSQL", "Redis"] },
+        { k: { id: "Mobile & rilis", en: "Mobile & shipping" }, items: ["Capacitor", "Android", "Docker", "Caddy", "GitHub Actions"] },
+        { k: { id: "Lainnya", en: "Also" }, items: ["Go", "Godot", "Machine learning"] },
+      ],
+    },
+  },
+  swap: {
+    builder: {
+      k: { id: "Sisi lain", en: "The other side" },
+      t: { id: "Di luar kode, saya bercerita lewat game.", en: "Away from code, I tell stories through games." },
+      d: { id: "14 ribu subscriber, satu unicorn yang kebingungan.", en: "14 thousand subscribers, one confused unicorn." },
+      cta: { id: "Masuk mode Content Creator", en: "Switch to Content Creator" },
+    },
+    creator: {
+      k: { id: "Sisi lain", en: "The other side" },
+      t: { id: "Di luar kamera, saya membangun aplikasi.", en: "Off camera, I build apps." },
+      d: {
+        id: "Gatera, platform untuk wedding organizer, dari ide sampai rilis.",
+        en: "Gatera, a platform for wedding organizers, from idea to launch.",
       },
-    ],
+      cta: { id: "Masuk mode Product Builder", en: "Switch to Product Builder" },
+    },
   },
   projects: {
     eyebrow: { id: "Karya utama", en: "Main work" },
@@ -300,6 +407,53 @@ export const T = {
       views: { id: "tayangan", en: "views" },
       all: { id: "Lihat semua video", en: "See all videos" },
     },
+    formats: {
+      eyebrow: { id: "Format", en: "Formats" },
+      title: { id: "Tiga hal yang membuat orang menonton sampai habis.", en: "Three things that keep people watching to the end." },
+      items: [
+        {
+          k: { id: "Tantangan absurd", en: "Absurd challenges" },
+          v: {
+            id: "Memancing satu miliar ikan, mencari jarum di empat juta jerami. Premis satu kalimat yang langsung bikin penasaran.",
+            en: "Catching a billion fish, finding a needle in four million haystacks. A one-line premise you have to click.",
+          },
+          n: { id: "85 rb tayangan", en: "85K views" },
+        },
+        {
+          k: { id: "Gacha & strategi", en: "Gacha & strategy" },
+          v: {
+            id: "Pahlawan, pasukan orc, kartu legendaris: progres yang bisa diikuti dari nol sampai menang.",
+            en: "Heroes, orc armies, legendary cards: progress you can follow from zero to victory.",
+          },
+          n: { id: "113 rb tayangan", en: "113K views" },
+        },
+        {
+          k: { id: "Video panjang", en: "Long-form" },
+          v: {
+            id: "Satu sampai dua jam per video, dan penonton tetap bertahan rata-rata 22 menit lebih.",
+            en: "One to two hours per video, and viewers still stay for more than 22 minutes on average.",
+          },
+          n: { id: "72,7 rb jam / 28 hari", en: "72.7K hours / 28 days" },
+        },
+      ],
+    },
+    offers: {
+      t: { id: "Bentuk kolaborasi", en: "Ways to work together" },
+      items: [
+        {
+          k: { id: "Integrasi brand", en: "Brand integration" },
+          v: { id: "Segmen di dalam video, dibawakan dengan gaya channel.", en: "A segment inside the video, in the channel's own voice." },
+        },
+        {
+          k: { id: "Review game", en: "Game review" },
+          v: { id: "Satu video penuh memainkan game Anda.", en: "A full video playing your game." },
+        },
+        {
+          k: { id: "Seri kolaborasi", en: "Collab series" },
+          v: { id: "Beberapa episode untuk peluncuran atau event.", en: "Several episodes for a launch or an event." },
+        },
+      ],
+    },
     collab: {
       t: { id: "Menyasar gamer muda di Indonesia?", en: "Reaching young gamers in Indonesia?" },
       d: {
@@ -312,17 +466,26 @@ export const T = {
   },
   contact: {
     eyebrow: { id: "Kontak", en: "Contact" },
-    title: {
-      id: "Punya ide produk atau kolaborasi? Mari kita wujudkan.",
-      en: "Got a product idea or a collab? Let's build it.",
+    builder: {
+      title: { id: "Punya ide produk? Mari kita wujudkan.", en: "Got a product idea? Let's build it." },
+      lead: {
+        id: "Ceritakan masalahnya, siapa penggunanya, dan apa yang sudah dicoba. Biasanya saya balas dalam satu hari kerja.",
+        en: "Tell me the problem, who has it, and what's been tried. I usually reply within one working day.",
+      },
+      msg: { id: "Ceritakan ide produknya", en: "Tell me about the product" },
+      subject: { id: "Ide produk dari", en: "Product idea from" },
     },
-    lead: {
-      id: "Ceritakan masalahnya, atau ide kolaborasi konten. Biasanya saya balas dalam satu hari kerja.",
-      en: "Tell me the problem, or the content collab you have in mind. I usually reply within one working day.",
+    creator: {
+      title: { id: "Mau menjangkau gamer muda Indonesia?", en: "Want to reach young Indonesian gamers?" },
+      lead: {
+        id: "Integrasi brand, review game, atau kolaborasi konten. Ceritakan produknya dan target penontonnya, nanti saya kirim ide format dan media kit.",
+        en: "Brand integrations, game reviews or content collabs. Tell me the product and the audience you want, and I'll send format ideas and the media kit.",
+      },
+      msg: { id: "Ceritakan kolaborasinya", en: "Tell me about the collab" },
+      subject: { id: "Kolaborasi YouTube dari", en: "YouTube collab from" },
     },
     name: { id: "Nama", en: "Name" },
     email: { id: "Email", en: "Email" },
-    msg: { id: "Ceritakan proyeknya", en: "Tell me about the project" },
     send: { id: "Kirim lewat email", en: "Send via email" },
     copy: { id: "Salin email", en: "Copy email" },
     copied: { id: "Tersalin", en: "Copied" },
@@ -332,6 +495,6 @@ export const T = {
     },
   },
   footer: {
-    made: { id: "Dirancang & dibangun dengan Three.js.", en: "Designed & built with Three.js." },
+    made: { id: "Dirancang & dibangun sendiri dengan Three.js.", en: "Designed & built by hand with Three.js." },
   },
 };

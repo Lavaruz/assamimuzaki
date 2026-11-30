@@ -1,17 +1,30 @@
-import { T, PROFILE, DRAFT } from "./content.js";
+import { T, PROFILE, DRAFT, MODES } from "./content.js";
 import { initHero } from "./hero.js";
 
 const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.documentElement;
 
 let lang = "en";
 try {
   lang = localStorage.getItem("lang-v2") || "en";
 } catch {}
 if (lang !== "id") lang = "en";
+let mode = MODES.includes(root.dataset.mode) ? root.dataset.mode : "builder";
+
 const L = (o) => (o == null ? "" : typeof o === "string" ? o : (o[lang] ?? o.en ?? o.id));
-const get = (path) => path.split(".").reduce((o, k) => o?.[k], T);
+const get = (path) =>
+  path
+    .replace("@", mode)
+    .split(".")
+    .reduce((o, k) => o?.[k], T);
+const loc = () => (lang === "id" ? "id-ID" : "en-US");
+const pct = (v) => `${v.toLocaleString(loc(), { maximumFractionDigits: 1 })}%`;
+const numFmt = (v, kind) =>
+  kind === "compact" ? new Intl.NumberFormat(loc(), { notation: "compact", maximumFractionDigits: 1 }).format(v) : v.toLocaleString(loc());
+const V = (o) => (lang === "en" && o.en_v ? o.en_v : o.v);
 
 const igIcon =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
@@ -21,21 +34,72 @@ const chatIc =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>';
 const arrow =
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const ytIcon =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path fill="var(--yt-play,#fff)" d="m9.6 15.6 6.3-3.6-6.3-3.6Z"/></svg>';
+
+/* ---------- render ---------- */
 
 function render() {
-  document.documentElement.lang = lang;
+  root.lang = lang;
   document.body.classList.toggle("is-draft", DRAFT);
-  for (const el of document.querySelectorAll("[data-t]")) el.textContent = L(get(el.dataset.t));
-  for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  for (const el of $$("[data-t]")) el.textContent = L(get(el.dataset.t));
+  for (const b of $$("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
 
-  $("#hero-stats").innerHTML = T.stats
-    .map((s) => `<li><b>${esc(lang === "en" && s.en_n ? s.en_n : s.n)}</b><span>${esc(L(s))}</span></li>`)
-    .join("");
-  const tick = PROFILE && T.skills.map((s) => `<span>${esc(s)}</span>`).join("");
+  renderNav();
+  renderHero();
+  renderBuilder();
+  renderCreator();
+  renderSwap();
+
+  const soc = [
+    ["YouTube", PROFILE.youtube],
+    ["LinkedIn", PROFILE.linkedin],
+    ["Gatera", PROFILE.gateraWeb],
+    ["Instagram · Gatera", PROFILE.gateraIg],
+  ];
+  if (mode === "creator") soc.sort((a) => (a[0] === "YouTube" ? -1 : 0));
+  else soc.sort((a) => (a[0].includes("Gatera") ? -1 : 0));
+  $("#socials").innerHTML = soc.map(([n, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(n)} ${arrow}</a></li>`).join("");
+  $("#year").textContent = new Date().getFullYear();
+  observeReveals();
+}
+
+function renderNav() {
+  $("#nav-links").innerHTML = T.nav[mode].map((l) => `<li><a href="${l.href}">${esc(L(l.t))}</a></li>`).join("");
+  for (const b of $$(".mode-switch [data-mode]")) {
+    const on = b.dataset.mode === mode;
+    b.setAttribute("aria-checked", String(on));
+    b.tabIndex = on ? 0 : -1;
+  }
+}
+
+function renderHero() {
+  for (const m of MODES) {
+    const h = T.hero[m];
+    const primary =
+      m === "builder"
+        ? `<a class="btn" href="#b-gatera">${esc(L(h.cta1))}</a><a class="btn btn-ghost" href="#contact">${esc(L(h.cta2))}</a>`
+        : `<a class="btn btn-yt" href="${esc(PROFILE.youtube)}" rel="noopener" target="_blank">${ytIcon}${esc(L(h.cta1))}</a><a class="btn btn-ghost" href="#contact">${esc(L(h.cta2))}</a>`;
+    $(`#hero-${m}`).innerHTML = `
+      <p class="role">${esc(L(h.role))}</p>
+      <p class="lead">${esc(L(h.lead))}</p>
+      <div class="ctas">${primary}</div>
+      <ul class="hero-stats">${h.stats.map((s) => `<li><b>${esc(s.n)}</b><span>${esc(L(s))}</span></li>`).join("")}</ul>
+      <p class="pill"><span class="dot" aria-hidden="true"></span>${esc(L(h.status))}</p>`;
+  }
+  const tag = T.hero[mode].tag;
+  $("#hero-tag").innerHTML = `<b>${esc(tag.k)}</b><span>${esc(L(tag.v))}</span>`;
+  const words = mode === "builder" ? T.skills : T.creator.popular.items.map((v) => v.title.replace(/[…,.]+$/, "").replace(/\s+\S*…$/, ""));
+  const tick = words.map((s) => `<span>${esc(s)}</span>`).join("");
   $("#ticker").innerHTML = tick + tick;
+  $("#yt-subs-n").textContent = numFmt(T.creator.kpis[0].v, "full");
+  $(".card-yt .yt-subs > span").textContent = L(T.creator.kpis[0].k);
+}
 
-  $("#about-body").innerHTML = T.about.body.map((p) => `<p>${esc(L(p))}</p>`).join("");
-  $("#pillars").innerHTML = T.about.pillars.map((p) => `<li><b>${esc(L(p.k))}</b><p>${esc(L(p.v))}</p></li>`).join("");
+function renderBuilder() {
+  const a = T.builder.about;
+  $("#b-about-body").innerHTML = a.body.map((p) => `<p>${esc(L(p))}</p>`).join("");
+  $("#b-pillars").innerHTML = a.pillars.map((p) => `<li><b>${esc(L(p.k))}</b><p>${esc(L(p.v))}</p></li>`).join("");
 
   const f = T.projects.featured;
   $("#feature").innerHTML = `
@@ -47,8 +111,8 @@ function render() {
       <div class="ffacts">${f.facts.map((x) => `<div><b>${esc(x.n)}</b><span>${esc(L(x))}</span></div>`).join("")}</div>
       <ul class="stack">${f.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
       <div class="flinks">
-        <a class="btn" href="${esc(PROFILE.gateraWeb)}" rel="noopener">${esc(L(f.web))} ${arrow}</a>
-        <a class="btn btn-ghost" href="${esc(PROFILE.gateraIg)}" rel="noopener">${igIcon}${esc(L(f.ig))}</a>
+        <a class="btn" href="${esc(PROFILE.gateraWeb)}" rel="noopener" target="_blank">${esc(L(f.web))} ${arrow}</a>
+        <a class="btn btn-ghost" href="${esc(PROFILE.gateraIg)}" rel="noopener" target="_blank">${igIcon}${esc(L(f.ig))}</a>
       </div>
     </div>
     <div class="mock" aria-hidden="true">
@@ -65,36 +129,39 @@ function render() {
       <div class="mock-chip">✓ ${lang === "id" ? "Invoice terkirim" : "Invoice sent"}</div>
       <div class="mock-chip b">${lang === "id" ? "Run of show · 42 sesi" : "Run of show · 42 cues"}</div>
     </div>`;
-
   $("#modules").innerHTML = T.projects.modules
-    .map(
-      (m, i) => `
-    <li class="reveal"><span class="mnum">0${i + 1}</span><h3>${esc(L(m.k))}</h3><p>${esc(L(m.v))}</p></li>`,
-    )
+    .map((m, i) => `<li class="reveal"><span class="mnum">0${i + 1}</span><h3>${esc(L(m.k))}</h3><p>${esc(L(m.v))}</p></li>`)
     .join("");
 
-  const mail = $("#mail-link");
-  mail.textContent = PROFILE.email;
-  mail.href = `mailto:${PROFILE.email}`;
-  const soc = [
-    ["LinkedIn", PROFILE.linkedin],
-    ["YouTube", PROFILE.youtube],
-    ["Instagram · Gatera", PROFILE.gateraIg],
-  ];
-  $("#socials").innerHTML = soc.map(([n, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(n)} ${arrow}</a></li>`).join("");
-  renderCreator();
-  $("#yt-sub").href = `${PROFILE.youtube}?sub_confirmation=1`;
-  $("#yt-open").href = PROFILE.youtube;
-  $("#yt-player-link").href = PROFILE.youtube;
-  $("#year").textContent = new Date().getFullYear();
-  observeReveals();
+  $("#b-steps").innerHTML = T.builder.process.steps
+    .map(
+      (s, i) =>
+        `<li class="reveal" style="--d:${i * 80}ms"><span class="snum">${String(i + 1).padStart(2, "0")}</span><h3>${esc(L(s.k))}</h3><p>${esc(L(s.v))}</p></li>`,
+    )
+    .join("");
+  $("#b-tools").innerHTML = T.builder.toolkit.groups
+    .map((g) => `<div><dt>${esc(L(g.k))}</dt><dd><ul class="chips">${g.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>`)
+    .join("");
 }
 
-const loc = () => (lang === "id" ? "id-ID" : "en-US");
-const pct = (v) => `${v.toLocaleString(loc(), { maximumFractionDigits: 1 })}%`;
-const numFmt = (v, kind) =>
-  kind === "compact" ? new Intl.NumberFormat(loc(), { notation: "compact", maximumFractionDigits: 1 }).format(v) : v.toLocaleString(loc());
-const V = (o) => (lang === "en" && o.en_v ? o.en_v : o.v);
+function renderSwap() {
+  const other = mode === "builder" ? "creator" : "builder";
+  const s = T.swap[mode];
+  const img =
+    other === "creator"
+      ? `<img src="assets/yt-mascot.webp" alt="" width="900" height="900" loading="lazy">`
+      : `<img src="assets/portrait-half.webp" alt="" width="900" height="1289" loading="lazy">`;
+  const sw = $("#swap");
+  sw.dataset.to = other;
+  sw.innerHTML = `
+    <span class="swap-copy">
+      <span class="swap-k">${esc(L(s.k))}</span>
+      <span class="swap-t">${esc(L(s.t))}</span>
+      <span class="swap-d">${esc(L(s.d))}</span>
+      <span class="swap-cta">${esc(L(s.cta))} ${arrow}</span>
+    </span>
+    <span class="swap-art" aria-hidden="true">${img}</span>`;
+}
 
 function renderCreator() {
   const c = T.creator;
@@ -152,11 +219,61 @@ function renderCreator() {
     <img src="assets/yt-avatar.webp" alt="" width="256" height="256" loading="lazy">
     <h3>${esc(L(k.t))}</h3>
     <p>${esc(L(k.d))}</p>
-    <a class="btn btn-light" href="mailto:${esc(PROFILE.email)}?subject=${encodeURIComponent(L(k.subject))}">${esc(L(k.cta))} ${arrow}</a>`;
+    <a class="btn btn-light" href="#contact">${esc(L(k.cta))} ${arrow}</a>`;
+
+  const f = c.formats;
+  $("#c-formats-list").innerHTML = f.items
+    .map(
+      (x, i) => `
+    <li class="reveal"><span class="fnum">0${i + 1}</span><h3>${esc(L(x.k))}</h3><p>${esc(L(x.v))}</p><span class="fstat">${esc(L(x.n))}</span></li>`,
+    )
+    .join("");
+  $("#c-offers").innerHTML = c.offers.items.map((x) => `<li><b>${esc(L(x.k))}</b><span>${esc(L(x.v))}</span></li>`).join("");
 }
 
-/* live channel data: data/youtube.json is refreshed by a scheduled GitHub Action.
-   Missing or malformed → the snapshot in content.js stays on screen. */
+/* ---------- mode switch ---------- */
+
+let hero;
+function setMode(next, { scroll = true, focus = null } = {}) {
+  if (!MODES.includes(next) || next === mode) return;
+  const apply = () => {
+    mode = next;
+    root.dataset.mode = mode;
+    try {
+      localStorage.setItem("mode", mode);
+    } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set("mode", mode);
+    url.hash = "";
+    history.replaceState(null, "", url);
+    render();
+    hero?.setMode(mode);
+    if (scroll) scrollTo({ top: 0, behavior: "instant" });
+    $("#mode-status").textContent = L(T.ui.switched[mode]);
+  };
+  if (document.startViewTransition && !reduced) {
+    const vt = document.startViewTransition(apply);
+    if (focus) vt.finished.then(() => focus.focus());
+  } else {
+    apply();
+    focus?.focus();
+  }
+}
+
+for (const group of $$(".mode-switch")) {
+  group.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-mode]");
+    if (b) setMode(b.dataset.mode, { scroll: group.classList.contains("sm") && scrollY > innerHeight * 0.6 });
+  });
+  group.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const next = mode === "builder" ? "creator" : "builder";
+    setMode(next, { scroll: false, focus: group.querySelector(`[data-mode="${next}"]`) });
+  });
+}
+$("#swap").addEventListener("click", (e) => setMode(e.currentTarget.dataset.to));
+
 async function loadYouTube() {
   try {
     const r = await fetch("data/youtube.json", { cache: "no-cache" });
@@ -227,18 +344,16 @@ const nav = $("#nav");
 const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
-const sections = ["about", "projects", "creator", "contact"].map((id) => document.getElementById(id));
 const navObs = new IntersectionObserver(
   (es) => {
     for (const e of es)
-      if (e.isIntersecting)
-        for (const a of document.querySelectorAll(".links a")) a.classList.toggle("on", a.getAttribute("href") === `#${e.target.id}`);
+      if (e.isIntersecting) for (const a of $$(".links a")) a.classList.toggle("on", a.getAttribute("href") === `#${e.target.id}`);
   },
   { rootMargin: "-45% 0px -50% 0px" },
 );
-sections.forEach((s) => navObs.observe(s));
+for (const s of $$("main > section[id]")) navObs.observe(s);
 
-for (const b of document.querySelectorAll("[data-lang]"))
+for (const b of $$("[data-lang]"))
   b.addEventListener("click", () => {
     lang = b.dataset.lang;
     try {
@@ -259,7 +374,7 @@ const revObs = new IntersectionObserver(
   { rootMargin: "0px 0px -8% 0px" },
 );
 function observeReveals() {
-  for (const el of document.querySelectorAll(".reveal:not(.in)")) revObs.observe(el);
+  for (const el of $$(".reveal:not(.in)")) revObs.observe(el);
 }
 
 /* contact */
@@ -291,7 +406,7 @@ $("#contact-form").addEventListener("submit", (e) => {
   }
   if (!ok) return;
   const [n, em, m] = fields.map((f) => f.value.trim());
-  const subject = encodeURIComponent(`${lang === "id" ? "Proyek baru dari" : "New project from"} ${n}`);
+  const subject = encodeURIComponent(`${L(T.contact[mode].subject)} ${n}`);
   const body = encodeURIComponent(`${m}\n\n— ${n} (${em})`);
   location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
   $("#form-note").textContent = L(T.contact.sent);
@@ -301,10 +416,10 @@ render();
 kpiObs.observe($("#yt-kpis"));
 loadYouTube();
 
-/* three.js scenes */
+/* three.js hero */
 try {
-  initHero({ canvas: $("#hero-canvas"), card: $(".portrait-card"), portrait: $(".portrait"), reduced });
+  hero = initHero({ canvas: $("#hero-canvas"), card: $(".portrait-card"), images: $$(".portrait, .mascot"), mode, reduced });
 } catch (err) {
-  $(".portrait").classList.add("in");
+  for (const i of $$(".portrait, .mascot")) i.classList.add("in");
   console.warn(err);
 }

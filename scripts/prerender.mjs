@@ -25,7 +25,7 @@ await page.route("**/*", (r) => {
   if (u.includes("/npm/three@")) return r.continue();
   return r.abort(); // fonts, YouTube data: not needed for the markup
 });
-await page.goto(`${ORIGIN}/`, { waitUntil: "load" });
+await page.goto(`${ORIGIN}/?mode=builder`, { waitUntil: "load" });
 await page.waitForFunction(() => document.querySelector("#yt-kpis li"));
 
 const body = await page.evaluate(() => {
@@ -39,7 +39,8 @@ const body = await page.evaluate(() => {
     c.removeAttribute("height");
     c.removeAttribute("data-engine");
   }
-  for (const el of root.querySelectorAll(".portrait, .portrait-card")) el.removeAttribute("style");
+  for (const el of root.querySelectorAll(".portrait, .mascot, .portrait-card")) el.removeAttribute("style");
+  root.querySelector("#mode-status").textContent = "";
   for (const el of root.querySelectorAll("[data-count]"))
     el.textContent = Number(el.dataset.count).toLocaleString(
       "en-US",
