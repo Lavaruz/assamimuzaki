@@ -23,63 +23,66 @@ export const T = {
   nav: {
     about: { id: "Tentang", en: "About" },
     projects: { id: "Karya", en: "Work" },
-    experience: { id: "Pengalaman", en: "Experience" },
     creator: { id: "Konten", en: "Content" },
     contact: { id: "Kontak", en: "Contact" },
     cta: { id: "Ajak ngobrol", en: "Let's talk" },
   },
   hero: {
-    status: { id: "Terbuka untuk proyek & peran full-time", en: "Open to projects & full-time roles" },
-    role: { id: "Full-stack Developer & Content Creator", en: "Full-stack Developer & Content Creator" },
+    status: { id: "Terbuka untuk kolaborasi brand & proyek produk", en: "Open to brand collabs & product projects" },
+    role: { id: "Content Creator & Product Builder", en: "Content Creator & Product Builder" },
     lead: {
-      id: "Saya membangun backend Node.js di HashMicro dan produk sendiri lewat Gatera. Di YouTube, saya bercerita lewat game untuk 14 ribu subscriber. Dua-duanya soal satu hal: membuat sesuatu yang orang mau pakai dan tonton lagi.",
-      en: "I build Node.js backends at HashMicro and my own products under Gatera. On YouTube, I tell stories through games for 14 thousand subscribers. Both come down to one thing: making something people want to use, and watch, again.",
+      id: "Saya membuat video gaming untuk 14 ribu subscriber di YouTube, dan membangun Gatera, aplikasi untuk wedding organizer, dari ide sampai rilis. Dua-duanya soal satu hal: membuat sesuatu yang orang mau tonton, dan pakai, lagi.",
+      en: "I make gaming videos for 14 thousand subscribers on YouTube, and I build Gatera, an app for wedding organizers, from idea to release. Both come down to one thing: making something people want to watch, and use, again.",
     },
     cta1: { id: "Lihat karya saya", en: "See my work" },
     cta2: { id: "Tonton di YouTube", en: "Watch on YouTube" },
     scroll: { id: "Gulir", en: "Scroll" },
   },
   stats: [
-    { n: "3+", id: "tahun membangun backend", en: "years building backends" },
     { n: "14K+", id: "subscriber YouTube", en: "YouTube subscribers" },
-    { n: "3,69", en_n: "3.69", id: "IPK, lulus dengan pujian", en: "GPA, graduated with distinction" },
+    { n: "345K", id: "tayangan dalam 28 hari", en: "views in 28 days" },
+    { n: "4", id: "aplikasi dalam satu produk, Gatera", en: "apps in one product, Gatera" },
   ],
   about: {
     eyebrow: { id: "Tentang saya", en: "About me" },
     title: {
-      id: "Dari santri yang belum pernah pegang komputer, ke engineer yang membangun produk sendiri.",
-      en: "From a boarding-school kid who had never touched a computer, to an engineer shipping his own product.",
+      id: "Saya membuat dua hal: video yang ditonton sampai habis, dan aplikasi yang dipakai tiap hari.",
+      en: "I make two things: videos people watch to the end, and apps people use every day.",
     },
     body: [
       {
-        id: "Saya Assami, lulusan Teknik Informatika Universitas Indraprasta PGRI (S.Kom, 2023, IPK 3,69 dengan pujian). Saya lulus dari pesantren tanpa pernah mengoperasikan komputer, lalu belajar coding 30 menit sehari sampai lolos Bangkit Academy 2022 jalur Machine Learning dan lulus dengan distinction.",
-        en: "I'm Assami, an Informatics graduate from Universitas Indraprasta PGRI (S.Kom, 2023, GPA 3.69 with distinction). I left an Islamic boarding school without ever having used a computer, then coded 30 minutes a day until I got into Bangkit Academy 2022's Machine Learning path and graduated with distinction.",
+        id: "Saya Assami. Saya lulus dari pesantren tanpa pernah mengoperasikan komputer, lalu belajar coding 30 menit sehari sampai menyelesaikan S.Kom Teknik Informatika. Sejak itu saya lebih suka membuat sesuatu sendiri daripada menunggu orang lain membuatnya.",
+        en: "I'm Assami. I left an Islamic boarding school without ever having used a computer, then coded 30 minutes a day until I finished a degree in Informatics. Since then I'd rather make something myself than wait for someone else to.",
       },
       {
-        id: "Sejak 2023 saya bekerja di sisi server: API untuk game interaktif di festivo, editor game 2D dan marketplace-nya di Enviromate, dan sekarang Node.js di HashMicro. Di luar jam kerja saya membangun Gatera, dan membuat konten gaming di YouTube, tempat saya belajar hal yang sama dari sisi lain: apa yang membuat orang betah.",
-        en: "Since 2023 I've worked on the server side: an API for an interactive game at festivo, a 2D game editor and its marketplace at Enviromate, and now Node.js at HashMicro. Outside work I build Gatera and make gaming videos on YouTube, where I learn the same lesson from the other side: what makes people stay.",
+        id: "Di YouTube, saya bercerita lewat game dengan maskot unicorn yang kebingungan, dari ide, rekaman, edit, sampai thumbnail. Di luar kamera, saya membangun Gatera: produk yang saya rancang, tulis kodenya, dan rilis sendiri untuk wedding organizer di Indonesia.",
+        en: "On YouTube, I tell stories through games with a permanently confused unicorn, from idea and recording to edit and thumbnail. Off camera, I build Gatera: a product I design, code and ship myself for wedding organizers in Indonesia.",
+      },
+      {
+        id: "Keduanya mengajari hal yang sama dari dua sisi: rebut perhatian di detik pertama, lalu beri orang alasan untuk tetap tinggal.",
+        en: "Both teach the same lesson from two sides: earn attention in the first second, then give people a reason to stay.",
       },
     ],
     pillars: [
       {
-        k: { id: "Server-side kuat", en: "Strong on the server" },
+        k: { id: "Content creator", en: "Content creator" },
         v: {
-          id: "REST API, desain database, tes otomatis, dan deploy yang rapi.",
-          en: "REST APIs, database design, automated tests and clean deploys.",
+          id: "Video gaming berbahasa Indonesia, dikerjakan sendiri dari ide sampai thumbnail.",
+          en: "Indonesian-language gaming videos, made solo from idea to thumbnail.",
         },
       },
       {
-        k: { id: "Berpikir produk", en: "Product-minded" },
+        k: { id: "Product builder", en: "Product builder" },
         v: {
-          id: "Mulai dari masalah pengguna, lalu rilis kecil yang bisa langsung dicoba.",
-          en: "Starts from the user's problem, then ships small releases people can try.",
+          id: "Dari masalah pengguna ke aplikasi yang rilis: desain, kode, dan peluncuran.",
+          en: "From a user's problem to a shipped app: design, code and launch.",
         },
       },
       {
-        k: { id: "Kreator konten", en: "Content creator" },
+        k: { id: "Satu pelajaran", en: "One lesson" },
         v: {
-          id: "Bercerita lewat video gaming, paham apa yang membuat penonton bertahan.",
-          en: "Tells stories through gaming videos and knows what keeps an audience watching.",
+          id: "Penonton dan pengguna sama-sama pergi kalau tidak ada alasan untuk tinggal.",
+          en: "Viewers and users both leave when there's no reason to stay.",
         },
       },
     ],
@@ -93,7 +96,7 @@ export const T = {
     featured: {
       name: "Gatera",
       org: "Gatera Indonesia",
-      tag: { id: "Produk yang saya bangun · 2026", en: "The product I build · 2026" },
+      tag: { id: "Produk yang saya bangun · Founder", en: "The product I build · Founder" },
       desc: {
         id: "Satu tempat untuk seluruh pekerjaan wedding organizer: penawaran, invoice, MoU, anggaran vendor, run of show, denah kursi, daftar tamu, portal pasangan, sampai mode lapangan di hari H. Dirilis sebagai web dan aplikasi Android.",
         en: "One place for everything a wedding organizer does: quotations, invoices, MoUs, vendor budgets, run of show, seating plans, guest lists, a couple portal and an on-the-day field mode. Shipped on the web and as an Android app.",
@@ -134,114 +137,6 @@ export const T = {
           id: "Check-in tamu, absensi kru, dan rundown langsung dari ponsel.",
           en: "Guest check-in, crew attendance and a live rundown from a phone.",
         },
-      },
-    ],
-  },
-  experience: {
-    eyebrow: { id: "Pengalaman", en: "Experience" },
-    title: { id: "Perjalanan sejauh ini.", en: "The journey so far." },
-    items: [
-      {
-        when: { id: "Okt 2025 — sekarang", en: "Oct 2025 — present" },
-        role: "Node.js Developer",
-        org: "HashMicro",
-        meta: { id: "Penuh waktu · Remote", en: "Full-time · Remote" },
-        points: [
-          {
-            id: "Mengembangkan fitur ERP dengan Node.js dan Vue.js.",
-            en: "Building ERP features with Node.js and Vue.js.",
-          },
-        ],
-      },
-      {
-        when: { id: "Mei 2024 — Okt 2025", en: "May 2024 — Oct 2025" },
-        role: "Full-stack Developer",
-        org: "PT Enviromate Technology International",
-        meta: { id: "Penuh waktu · On-site", en: "Full-time · On-site" },
-        points: [
-          {
-            id: "Membangun Melon Editor, editor game 2D berbasis Melon.js, dari frontend sampai backend.",
-            en: "Built Melon Editor, a 2D game editor on Melon.js, across frontend and backend.",
-          },
-          {
-            id: "Merancang marketplace aset game langsung di dalam editor.",
-            en: "Designed an in-editor marketplace for game assets.",
-          },
-          {
-            id: "Membuat platform tutorial dan langganan premium dengan PayPal.",
-            en: "Shipped a tutorial platform and a premium subscription on PayPal.",
-          },
-        ],
-      },
-      {
-        when: { id: "Agu 2024 — Agu 2025", en: "Aug 2024 — Aug 2025" },
-        role: "Founder",
-        org: "Gatera Indonesia",
-        meta: { id: "Wiraswasta · Jakarta, remote", en: "Self-employed · Jakarta, remote" },
-        points: [
-          {
-            id: "Membangun portal lowongan kerja dari nol, frontend dan backend.",
-            en: "Built a job portal from scratch, frontend and backend.",
-          },
-        ],
-      },
-      {
-        when: { id: "Apr 2023 — Mei 2024", en: "Apr 2023 — May 2024" },
-        role: "Back End Developer",
-        org: "festivo",
-        meta: {
-          id: "Paruh waktu, lalu penuh waktu sejak Nov 2023 · Jakarta, hybrid",
-          en: "Part-time, then full-time from Nov 2023 · Jakarta, hybrid",
-        },
-        points: [
-          {
-            id: "Membangun API yang menjembatani website dan game interaktif.",
-            en: "Built the API bridging the website and an interactive game.",
-          },
-          {
-            id: "Menerapkan autentikasi dan otorisasi yang aman.",
-            en: "Implemented secure authentication and authorization.",
-          },
-          {
-            id: "Mengoptimalkan query database dan bekerja erat dengan tim UI/UX serta game developer.",
-            en: "Optimized database queries and worked closely with UI/UX and game developers.",
-          },
-        ],
-      },
-      {
-        when: { id: "Mei — Jul 2022", en: "May — Jul 2022" },
-        role: "Machine Learning Engineer",
-        org: "PukulEnam",
-        meta: { id: "Magang · Jakarta, remote", en: "Internship · Jakarta, remote" },
-        points: [
-          { id: "Mengembangkan model extractive summarization.", en: "Developed extractive summarization models." },
-          { id: "Membuat alat konversi teks mentah ke HTML.", en: "Built a raw-text-to-HTML conversion tool." },
-        ],
-      },
-      {
-        when: "2022",
-        role: "Machine Learning Path",
-        org: "Bangkit Academy (Google, GoTo, Traveloka)",
-        meta: { id: "Program studi independen", en: "Independent study program" },
-        points: [
-          {
-            id: "Lulus dengan distinction dan capstone untuk perusahaan mitra.",
-            en: "Graduated with distinction and a company capstone.",
-          },
-          { id: "Masuk 200 peserta paling aktif.", en: "Among the 200 most active participants." },
-        ],
-      },
-      {
-        when: "2019 — 2023",
-        role: { id: "S.Kom, Teknik Informatika", en: "B.Comp., Informatics" },
-        org: "Universitas Indraprasta PGRI",
-        meta: { id: "IPK 3,69, dengan pujian", en: "GPA 3.69, with distinction" },
-        points: [
-          {
-            id: "Ketua kelas enam semester dan aktif di BEM.",
-            en: "Class president for six semesters, active in the student council.",
-          },
-        ],
       },
     ],
   },

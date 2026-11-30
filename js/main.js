@@ -73,15 +73,6 @@ function render() {
     )
     .join("");
 
-  $("#skills").innerHTML = T.skills.map((s) => `<li>${esc(s)}</li>`).join("");
-  $("#timeline").innerHTML = T.experience.items
-    .map(
-      (x) => `
-    <li class="reveal"><p class="when">${esc(L(x.when))}</p><h3>${esc(L(x.role))}</h3><p class="org">${esc(L(x.org))}</p>${x.meta ? `<p class="meta">${esc(L(x.meta))}</p>` : ""}
-    <ul>${x.points.map((p) => `<li>${esc(L(p))}</li>`).join("")}</ul></li>`,
-    )
-    .join("");
-
   const mail = $("#mail-link");
   mail.textContent = PROFILE.email;
   mail.href = `mailto:${PROFILE.email}`;
@@ -236,7 +227,7 @@ const nav = $("#nav");
 const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
-const sections = ["about", "projects", "experience", "creator", "contact"].map((id) => document.getElementById(id));
+const sections = ["about", "projects", "creator", "contact"].map((id) => document.getElementById(id));
 const navObs = new IntersectionObserver(
   (es) => {
     for (const e of es)

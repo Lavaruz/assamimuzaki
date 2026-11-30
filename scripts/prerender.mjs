@@ -26,7 +26,7 @@ await page.route("**/*", (r) => {
   return r.abort(); // fonts, YouTube data: not needed for the markup
 });
 await page.goto(`${ORIGIN}/`, { waitUntil: "load" });
-await page.waitForFunction(() => document.querySelector("#timeline li"));
+await page.waitForFunction(() => document.querySelector("#yt-kpis li"));
 
 const body = await page.evaluate(() => {
   const root = document.body.cloneNode(true);
