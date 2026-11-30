@@ -403,11 +403,11 @@ export const T = {
         ],
       },
       {
-        name: { id: "Platform baca komik 18+", en: "18+ comic reading platform" },
-        kind: { id: "Produk konten · Proyek sendiri", en: "Content product · Own project" },
+        name: "Ecchigo",
+        kind: { id: "Platform baca komik · Uji arsitektur", en: "Comic reading platform · Architecture testbed" },
         pitch: {
-          id: "Platform baca komik dewasa berbahasa Indonesia yang saya bangun dan jalankan sendiri, dari nol sampai ratusan ribu pembaca tanpa iklan berbayar.",
-          en: "An Indonesian adult comic reading platform I built and run myself, from zero to hundreds of thousands of readers without paid ads.",
+          id: "Platform baca komik yang saya bangun sendiri sebagai tempat uji arsitektur: seberapa jauh satu server kecil bisa melayani trafik nyata.",
+          en: "A comic reading platform I built on my own as an architecture testbed: how far one small server can go under real traffic.",
         },
         facts: [
           { n: "300 rb+", en_n: "300K+", id: "pengguna unik dalam 2 bulan", en: "unique users in 2 months" },
@@ -415,23 +415,23 @@ export const T = {
         ],
         detail: [
           {
-            id: "Masalahnya sederhana: situs sejenis penuh iklan agresif yang mengusir pembaca. Jadi saya membangun yang nyaman dibaca, dengan iklan yang tidak mengganggu. Audiensnya berusia 18 sampai 34 tahun, penggemar anime, manga, dan game.",
-            en: "The problem was simple: similar sites are full of aggressive ads that drive readers away. So I built one that is comfortable to read, with ads that stay out of the way. The audience is 18 to 34, fans of anime, manga and games.",
+            id: "Semuanya berjalan di satu VPS dengan resource yang sangat minim: frontend Next.js, API Go, landing page statis, dan PostgreSQL dalam satu Docker Compose. Halaman di-cache dengan revalidate berkala, gambar disimpan di object storage, dan pekerjaan berat masuk antrean, jadi server tetap ringan meski trafik naik.",
+            en: "All of it runs on one VPS with very minimal resources: a Next.js frontend, a Go API, a static landing page and PostgreSQL in one Docker Compose. Pages are cached with periodic revalidation, images live in object storage and heavy work goes through a queue, so the server stays light as traffic grows.",
           },
           {
-            id: "Pertumbuhannya organik. Pada Juni 2025 ada 100+ pengguna mingguan dan 50+ judul. Pada Januari 2026 angkanya 300 rb+ pengguna unik dalam dua bulan dan 1 jt+ page view per bulan, tercatat di Google Analytics.",
-            en: "The growth was organic. In June 2025 it had 100+ weekly users and 50+ titles. By January 2026 it had 300K+ unique users over two months and 1M+ page views a month, tracked in Google Analytics.",
+            id: "Infrastrukturnya juga bagian dari eksperimen: hosting offshore di Rumania, serta domain dan registrar yang dipilih agar sulit kena takedown, supaya layanan tetap hidup tanpa bergantung pada satu penyedia.",
+            en: "The infrastructure is part of the experiment too: offshore hosting in Romania, and a domain and registrar picked to be hard to take down, so the service stays up without depending on one provider.",
           },
           {
-            id: "Saya juga merancang format iklannya sendiri: sticky text bar di bawah navigasi, banner 720×90 dan 970×250, serta smart trigger yang baru muncul setelah pembaca menyelesaikan tiga chapter, lalu tertutup sendiri.",
-            en: "I also designed its own ad formats: a sticky text bar under the navigation, 720×90 and 970×250 banners, and a smart trigger that only appears after a reader finishes three chapters, then closes itself.",
+            id: "Pertumbuhannya organik. Pada Juni 2025 ada 100+ pengguna mingguan dan 50+ judul. Pada Januari 2026 angkanya 300 rb+ pengguna unik dalam dua bulan dan 1 jt+ page view per bulan, tercatat di Google Analytics, di server yang sama.",
+            en: "The growth was organic. In June 2025 it had 100+ weekly users and 50+ titles. By January 2026 it had 300K+ unique users over two months and 1M+ page views a month, tracked in Google Analytics, on the same server.",
           },
           {
-            id: "Di balik layar: pembaca yang nyaman di ponsel, jelajah per genre, bookmark dan riwayat baca, login Google, komentar, CMS admin, blog untuk SEO, dan pipeline berbasis antrean yang mengisi katalog otomatis.",
-            en: "Behind it: a phone-friendly reader, browsing by genre, bookmarks and reading history, Google sign-in, comments, an admin CMS, an SEO blog and a queue-based pipeline that fills the catalogue on its own.",
+            id: "Fiturnya: pembaca yang nyaman di ponsel, jelajah per genre, bookmark dan riwayat baca, login Google, komentar, CMS admin, blog untuk SEO, sitemap otomatis, dan pipeline berbasis antrean yang mengisi katalog sendiri.",
+            en: "Features: a phone-friendly reader, browsing by genre, bookmarks and reading history, Google sign-in, comments, an admin CMS, an SEO blog, generated sitemaps and a queue-based pipeline that fills the catalogue on its own.",
           },
         ],
-        stack: ["Next.js", "Go", "Gin", "PostgreSQL", "Redis", "BullMQ", "Puppeteer", "S3"],
+        stack: ["Next.js", "Go", "Gin", "PostgreSQL", "Redis", "BullMQ", "Puppeteer", "S3", "Docker Compose"],
         links: [],
       },
     ],
