@@ -450,7 +450,7 @@ html[data-mode=creator] .pillars li::before{filter:none}
 
 /* swap: keep the head in frame, crop only the bottom */
 .swap[data-to=builder] .swap-art img{height:auto;width:min(92%,320px);top:28px;bottom:auto;translate:-50% 0}
-@media(max-width:760px){.swap-art{height:280px}.swap[data-to=builder] .swap-art img{width:62%;top:24px}}
+@media(max-width:760px){.swap-art{height:280px}.swap[data-to=builder] .swap-art{overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}.swap[data-to=builder] .swap-art img{width:min(64%,260px);top:24px}.swap[data-to=builder] .swap-copy{padding-top:8px}}
 
 /* mock on small screens: room for the total, chips clear of it */
 .mock-total{flex:none;align-items:center;gap:12px}
