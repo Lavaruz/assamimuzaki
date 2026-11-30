@@ -66,7 +66,7 @@
 
 <header class="nav" id="nav">
   <a class="mark" href="#top" aria-label="Assami Muzaki, back to top"><span>Assami<b>.</b></span></a>
-  <nav aria-label="Main"><ul class="links" id="nav-links"><li><a href="#b-about">About</a></li><li><a href="#b-gatera">Gatera</a></li><li><a href="#b-process">Process</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <nav aria-label="Main"><ul class="links" id="nav-links"><li><a href="#b-about">About</a></li><li><a href="#b-gatera">Gatera</a></li><li><a href="#b-projects">Projects</a></li><li><a href="#b-process">Process</a></li><li><a href="#contact">Contact</a></li></ul></nav>
   <div class="nav-end">
     <div class="mode-switch sm" role="radiogroup" aria-label="Mode"><button type="button" role="radio" data-mode="builder" aria-label="Product Builder" aria-checked="true" tabindex="0"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"></path><path d="m3 13 9 5 9-5"></path></svg><span>Builder</span></button><button type="button" role="radio" data-mode="creator" aria-label="Content Creator" aria-checked="false" tabindex="-1"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="m10 9.5 4.5 2.5-4.5 2.5Z" fill="currentColor"></path></svg><span>Creator</span></button><i class="thumb" aria-hidden="true"></i></div>
     <div class="lang" role="group" aria-label="Bahasa / Language">
@@ -169,7 +169,53 @@
     </div>
   </section>
 
-  <section class="band light" id="b-process" data-only="builder" aria-labelledby="b-process-title">
+  <section class="band light" id="b-projects" data-only="builder" aria-labelledby="b-projects-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-t="more.eyebrow">More projects</p>
+        <h2 id="b-projects-title" data-t="more.title">Before and beside Gatera.</h2>
+        <p class="lead" data-t="more.lead">A game, a tool for game makers, an ERP and an internship portal. Different markets, same question every time: what makes someone come back tomorrow?</p>
+      </div>
+      <article class="game reveal" id="b-game">
+    <div class="game-art"><img src="assets/gnome-menu.webp" alt="Gnome, Line &amp; Sinker main menu: a gnome on a boat over a sea full of fish" width="844" height="390" loading="lazy"></div>
+    <div class="game-body">
+      <p class="tag">Game · Lav Studio</p>
+      <h3>Gnome, Line &amp; Sinker</h3>
+      <p class="desc">A chill fishing game that plays right in the browser. Tap to cast, dodge urchins, mines and ghost nets on the way down, then catch everything you can on the way up. The coins buy upgrades, and the deeper the sea, the stranger it gets.</p>
+      <ul class="gfacts"><li><b>79</b><span>fish species, 5 guardian bosses</span></li><li><b>47</b><span>node skill tree, 6 branches</span></li><li><b>60</b><span>achievements &amp; a Fishdex</span></li></ul>
+      <p class="gnote">I made all of it: the game design, a number balance tested by a simulation bot, lo-fi music generated in code, and a no-build release that still plays offline.</p>
+      <ul class="stack"><li>JavaScript</li><li>Canvas</li><li>Web Audio</li><li>Cloudflare Workers</li><li>D1</li></ul>
+      <div class="flinks"><a class="btn" href="https://gnome.assamimuzaki.work" rel="noopener" target="_blank">Play in the browser <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div>
+    </div></article>
+      <ul class="proj-grid" id="b-proj"><li class="proj reveal" style="--d:0ms">
+      <div class="proj-art" aria-hidden="true"><div class="pa pa-melon"><span class="b1">when tapped</span><span class="b2">move hero ↑ 40</span><span class="b3">play “jump”</span></div></div>
+      <p class="pkind">Game-making tool · Melon Gaming</p>
+      <h3>Melon Editor</h3>
+      <p>A no-code game editor that runs in the browser, built on the open-source melonJS engine. I built the editor: drag-and-drop levels, logic in visual blocks, effects and shaders, then export to Web, Android and PC.</p>
+      <ul class="pfacts"><li><b>10K+</b> creators</li><li><b>2K+</b> games made</li></ul>
+      <ul class="stack"><li>melonJS</li><li>JavaScript</li><li>Blockly</li><li>WebGL</li></ul>
+      <div class="plinks"><a href="https://editor.melongaming.com/" rel="noopener" target="_blank">Open the editor <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a><a href="https://github.com/melonjs" rel="noopener" target="_blank">melonJS on GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div>
+    </li><li class="proj reveal" style="--d:80ms">
+      <div class="proj-art" aria-hidden="true"><div class="pa pa-nova"><i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:54%"></i><i style="--h:86%"></i><i style="--h:72%"></i></div></div>
+      <p class="pkind">Business app · HashMicro</p>
+      <h3>Nova</h3>
+      <p>A web app in the ERP ecosystem of HashMicro, one of Southeast Asia's largest ERP providers. It taught me to build for businesses, where one wrong number means a wrong report.</p>
+      
+      <ul class="stack"><li>Web app</li><li>ERP</li></ul>
+      <div class="plinks"><a href="https://nova.hashmicro.com/login" rel="noopener" target="_blank">See Nova <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div>
+    </li><li class="proj reveal" style="--d:160ms">
+      <div class="proj-art" aria-hidden="true"><div class="pa pa-hup"><span>Waiting</span><span>Reviewed</span><span>Scheduled</span><span>Offer</span></div></div>
+      <p class="pkind">Internship portal · Hup Indonesia</p>
+      <h3>Hup Magang</h3>
+      <p>A portal that matches students with companies offering internships. Applicants sign in with Google, fill in a profile once, then follow every application from Waiting to Offer.</p>
+      
+      <ul class="stack"><li>TypeScript</li><li>Express</li><li>Sequelize</li><li>MySQL</li><li>Tailwind</li></ul>
+      <div class="plinks"><a href="https://github.com/Hup-Indonesia/api-magang-portal" rel="noopener" target="_blank">Code on GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div>
+    </li></ul>
+    </div>
+  </section>
+
+  <section class="band tint" id="b-process" data-only="builder" aria-labelledby="b-process-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow" data-t="builder.process.eyebrow">Process</p>

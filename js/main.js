@@ -51,6 +51,7 @@ function render() {
   renderNav();
   renderHero();
   renderBuilder();
+  renderMore();
   renderCreator();
   renderSwap();
 
@@ -107,6 +108,41 @@ function renderHero() {
   $("#ticker").innerHTML = tick + tick;
   $("#yt-subs-n").textContent = numFmt(T.creator.kpis[0].v, "full");
   $(".card-yt .yt-subs > span").textContent = L(T.creator.kpis[0].k);
+}
+
+const PROJ_ART = {
+  melon: `<div class="pa pa-melon"><span class="b1">when tapped</span><span class="b2">move hero ↑ 40</span><span class="b3">play “jump”</span></div>`,
+  nova: `<div class="pa pa-nova"><i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:54%"></i><i style="--h:86%"></i><i style="--h:72%"></i></div>`,
+  hup: `<div class="pa pa-hup"><span>Waiting</span><span>Reviewed</span><span>Scheduled</span><span class="on">Offer</span></div>`,
+};
+
+function renderMore() {
+  const m = T.more;
+  const g = m.gnome;
+  $("#b-game").innerHTML = `
+    <div class="game-art"><img src="assets/gnome-menu.webp" alt="${esc(L(g.alt))}" width="844" height="390" loading="lazy"></div>
+    <div class="game-body">
+      <p class="tag">${esc(L(g.kind))}</p>
+      <h3>${esc(g.name)}</h3>
+      <p class="desc">${esc(L(g.pitch))}</p>
+      <ul class="gfacts">${g.facts.map((f) => `<li><b>${esc(f.n)}</b><span>${esc(L(f))}</span></li>`).join("")}</ul>
+      <p class="gnote">${esc(L(g.notes))}</p>
+      <ul class="stack">${g.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      <div class="flinks"><a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${esc(L(g.play))} ${arrow}</a></div>
+    </div>`;
+  $("#b-proj").innerHTML = m.cards
+    .map(
+      (c, i) => `<li class="proj reveal" style="--d:${i * 80}ms">
+      <div class="proj-art" aria-hidden="true">${PROJ_ART[c.art] || ""}</div>
+      <p class="pkind">${esc(L(c.kind))}</p>
+      <h3>${esc(c.name)}</h3>
+      <p>${esc(L(c.pitch))}</p>
+      ${c.facts.length ? `<ul class="pfacts">${c.facts.map((f) => `<li><b>${esc(f.n)}</b> ${esc(L(f))}</li>`).join("")}</ul>` : ""}
+      <ul class="stack">${c.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      <div class="plinks">${c.links.map((l) => `<a href="${esc(l.u)}" rel="noopener" target="_blank">${esc(L(l.t))} ${arrow}</a>`).join("")}</div>
+    </li>`,
+    )
+    .join("");
 }
 
 function renderBuilder() {

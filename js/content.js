@@ -49,6 +49,7 @@ export const T = {
     builder: [
       { href: "#b-about", t: { id: "Tentang", en: "About" } },
       { href: "#b-gatera", t: { id: "Gatera", en: "Gatera" } },
+      { href: "#b-projects", t: { id: "Proyek", en: "Projects" } },
       { href: "#b-process", t: { id: "Cara kerja", en: "Process" } },
       { href: "#contact", t: { id: "Kontak", en: "Contact" } },
     ],
@@ -303,6 +304,79 @@ export const T = {
         },
       ],
     },
+  },
+  more: {
+    eyebrow: { id: "Proyek lain", en: "More projects" },
+    title: { id: "Sebelum dan di samping Gatera.", en: "Before and beside Gatera." },
+    lead: {
+      id: "Game, alat untuk pembuat game, ERP, dan portal magang. Pasarnya berbeda, tapi pertanyaannya selalu sama: apa yang membuat orang mau kembali besok?",
+      en: "A game, a tool for game makers, an ERP and an internship portal. Different markets, same question every time: what makes someone come back tomorrow?",
+    },
+    gnome: {
+      name: "Gnome, Line & Sinker",
+      kind: { id: "Game · Lav Studio", en: "Game · Lav Studio" },
+      pitch: {
+        id: "Game memancing santai yang dimainkan langsung di browser. Ketuk untuk melempar kail, hindari ubur-ubur, ranjau, dan jaring hantu saat tenggelam, lalu tangkap ikan sebanyak mungkin saat kail naik. Uangnya dipakai untuk upgrade, dan laut makin dalam makin aneh.",
+        en: "A chill fishing game that plays right in the browser. Tap to cast, dodge urchins, mines and ghost nets on the way down, then catch everything you can on the way up. The coins buy upgrades, and the deeper the sea, the stranger it gets.",
+      },
+      facts: [
+        { n: "79", id: "spesies ikan, 5 bos penjaga", en: "fish species, 5 guardian bosses" },
+        { n: "47", id: "node skill tree, 6 cabang", en: "node skill tree, 6 branches" },
+        { n: "60", id: "achievement & Fishdex", en: "achievements & a Fishdex" },
+      ],
+      notes: {
+        id: "Saya mengerjakan semuanya: desain game, keseimbangan angka yang diuji dengan simulasi bot, musik lo-fi yang dibuat oleh kode, dan rilis tanpa build step yang tetap jalan offline.",
+        en: "I made all of it: the game design, a number balance tested by a simulation bot, lo-fi music generated in code, and a no-build release that still plays offline.",
+      },
+      stack: ["JavaScript", "Canvas", "Web Audio", "Cloudflare Workers", "D1"],
+      play: { id: "Main di browser", en: "Play in the browser" },
+      url: "https://gnome.assamimuzaki.work",
+      alt: { id: "Menu utama Gnome, Line & Sinker: gnome di atas perahu dengan laut penuh ikan", en: "Gnome, Line & Sinker main menu: a gnome on a boat over a sea full of fish" },
+    },
+    cards: [
+      {
+        name: "Melon Editor",
+        kind: { id: "Alat pembuat game · Melon Gaming", en: "Game-making tool · Melon Gaming" },
+        pitch: {
+          id: "Editor game tanpa koding yang berjalan di browser, dibangun di atas engine open-source melonJS. Saya membangun editornya: susun level dengan drag-and-drop, atur logika dengan blok visual, tambahkan efek, lalu ekspor ke Web, Android, dan PC.",
+          en: "A no-code game editor that runs in the browser, built on the open-source melonJS engine. I built the editor: drag-and-drop levels, logic in visual blocks, effects and shaders, then export to Web, Android and PC.",
+        },
+        facts: [
+          { n: "10K+", id: "kreator", en: "creators" },
+          { n: "2K+", id: "game dibuat", en: "games made" },
+        ],
+        stack: ["melonJS", "JavaScript", "Blockly", "WebGL"],
+        links: [
+          { t: { id: "Buka editor", en: "Open the editor" }, u: "https://editor.melongaming.com/" },
+          { t: { id: "melonJS di GitHub", en: "melonJS on GitHub" }, u: "https://github.com/melonjs" },
+        ],
+        art: "melon",
+      },
+      {
+        name: "Nova",
+        kind: { id: "Aplikasi bisnis · HashMicro", en: "Business app · HashMicro" },
+        pitch: {
+          id: "Aplikasi web di ekosistem ERP HashMicro, salah satu penyedia ERP terbesar di Asia Tenggara. Pekerjaan ini mengajarkan saya membangun untuk perusahaan, di mana satu angka yang salah berarti laporan yang salah.",
+          en: "A web app in the ERP ecosystem of HashMicro, one of Southeast Asia's largest ERP providers. It taught me to build for businesses, where one wrong number means a wrong report.",
+        },
+        facts: [],
+        stack: ["Web app", "ERP"],
+        links: [{ t: { id: "Lihat Nova", en: "See Nova" }, u: "https://nova.hashmicro.com/login" }],
+        art: "nova",
+      },
+      {
+        name: "Hup Magang",
+        kind: { id: "Portal magang · Hup Indonesia", en: "Internship portal · Hup Indonesia" },
+        pitch: {
+          id: "Portal yang mempertemukan mahasiswa dengan perusahaan yang membuka magang. Pelamar masuk dengan Google, mengisi profil sekali, lalu melacak setiap lamaran dari Menunggu sampai Tawaran.",
+          en: "A portal that matches students with companies offering internships. Applicants sign in with Google, fill in a profile once, then follow every application from Waiting to Offer.",
+        },
+        facts: [],
+        stack: ["TypeScript", "Express", "Sequelize", "MySQL", "Tailwind"],
+        links: [{ t: { id: "Kode di GitHub", en: "Code on GitHub" }, u: "https://github.com/Hup-Indonesia/api-magang-portal" }],
+        art: "hup",
+      },
+    ],
   },
   skills: [
     "TypeScript",
