@@ -403,8 +403,8 @@ export const T = {
         ],
       },
       {
-        name: "Ecchigo",
-        kind: { id: "Platform baca komik · Uji arsitektur", en: "Comic reading platform · Architecture testbed" },
+        name: { id: "Platform baca komik", en: "Comic reading platform" },
+        kind: { id: "Uji arsitektur · Proyek sendiri", en: "Architecture testbed · Own project" },
         pitch: {
           id: "Platform baca komik yang saya bangun sendiri sebagai tempat uji arsitektur: seberapa jauh satu server kecil bisa melayani trafik nyata.",
           en: "A comic reading platform I built on my own as an architecture testbed: how far one small server can go under real traffic.",
