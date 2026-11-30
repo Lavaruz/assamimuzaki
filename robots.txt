@@ -1,4 +1,10 @@
+# Content Signals (https://contentsignals.org/)
+# search:   yes, index and link to this site in search results
+# ai-input: yes, use it to answer questions with a citation back here
+# ai-train: no,  do not use it to train or fine-tune models
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://assamimuzaki.work/sitemap.xml
