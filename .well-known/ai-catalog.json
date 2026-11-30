@@ -1,0 +1,67 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Assami Muzaki portfolio",
+    "identifier": "did:web:assamimuzaki.work",
+    "url": "https://assamimuzaki.work/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:assamimuzaki.work:mcp:portfolio",
+      "displayName": "Portfolio MCP server",
+      "description": "Read-only MCP tools over the portfolio: search_site, get_profile, get_channel_stats, get_contact.",
+      "type": "application/mcp-server-card+json",
+      "url": "https://assamimuzaki.work/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "What has Assami Muzaki built?",
+        "How many subscribers does @AssamiMuzaki have?",
+        "How do I contact Assami for a brand deal?"
+      ]
+    },
+    {
+      "identifier": "urn:air:assamimuzaki.work:skills:index",
+      "displayName": "Agent skills",
+      "description": "Skills for answering questions about Assami and drafting a brand-collaboration brief.",
+      "type": "application/agent-skills+json",
+      "url": "https://assamimuzaki.work/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "Draft a sponsorship brief for a gaming YouTuber in Indonesia",
+        "Answer questions about Assami Muzaki's projects"
+      ]
+    },
+    {
+      "identifier": "urn:air:assamimuzaki.work:search:site",
+      "displayName": "Site search",
+      "description": "GET /.well-known/search?q={query} returns matching sections of the site as Markdown.",
+      "type": "text/markdown",
+      "url": "https://assamimuzaki.work/.well-known/search?q={query}",
+      "representativeQueries": [
+        "What is Gatera?",
+        "What is the YouTube rate card?",
+        "Which projects did Assami work on?"
+      ]
+    },
+    {
+      "identifier": "urn:air:assamimuzaki.work:api:youtube-data",
+      "displayName": "YouTube channel data",
+      "description": "JSON feed of subscribers, lifetime views and top videos, refreshed every 6 hours. Described by OpenAPI.",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://assamimuzaki.work/openapi.json",
+      "representativeQueries": [
+        "Latest subscriber count of @AssamiMuzaki",
+        "Most-watched videos on Assami Muzaki's channel"
+      ]
+    },
+    {
+      "identifier": "urn:air:assamimuzaki.work:doc:site",
+      "displayName": "Whole site as Markdown",
+      "description": "The complete portfolio in English, both modes, in one document.",
+      "type": "text/markdown",
+      "url": "https://assamimuzaki.work/index.md",
+      "representativeQueries": [
+        "Summarize Assami Muzaki's portfolio",
+        "Who is Assami Muzaki?"
+      ]
+    }
+  ]
+}

@@ -1,3 +1,14 @@
+---
+title: Assami Muzaki
+url: https://assamimuzaki.work/
+agent:
+  instructions: Search this site with GET https://assamimuzaki.work/.well-known/search?q={query}; results are Markdown sections.
+  endpoint: https://assamimuzaki.work/.well-known/search?q={query}
+  method: GET
+  documentation: https://assamimuzaki.work/llms.txt
+  mcp: https://assamimuzaki.work/mcp
+---
+
 # Assami Muzaki
 
 > Assami Muzaki, S.Kom: product builder behind Gatera, an OS for wedding organizers, and a gaming YouTuber with 14K+ subscribers. Projects and media kit.

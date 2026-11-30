@@ -22,6 +22,14 @@ Portfolio of Assami Muzaki, an Indonesian product builder (founder of Gatera, an
 - [YouTube channel data](https://assamimuzaki.work/data/youtube.json): JSON, refreshed every 6 hours (subscribers, lifetime views, top videos)
 - [API catalog](https://assamimuzaki.work/.well-known/api-catalog): RFC 9727 linkset describing the data feed
 
+## For agents
+
+- [Search](https://assamimuzaki.work/.well-known/search?q=gatera): `GET /.well-known/search?q={query}` returns matching sections as Markdown
+- [MCP server](https://assamimuzaki.work/.well-known/mcp/server-card.json): Streamable HTTP at https://assamimuzaki.work/mcp, no auth, read-only tools (search_site, get_profile, get_channel_stats, get_contact)
+- [Agent skills](https://assamimuzaki.work/.well-known/agent-skills/index.json): portfolio-qa and brand-collab-brief
+- [AI catalog](https://assamimuzaki.work/.well-known/ai-catalog.json): every agent-usable resource on this site
+- The page itself registers WebMCP tools (switch mode or language, search, read channel numbers, start an email)
+
 ## Contact
 
 - Product work: halo@assamimuzaki.work

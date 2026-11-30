@@ -8,3 +8,4 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://assamimuzaki.work/sitemap.xml
+Agentmap: https://assamimuzaki.work/.well-known/ai-catalog.json

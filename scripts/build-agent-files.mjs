@@ -1,8 +1,11 @@
 // Builds the agent-facing files from the same content the page renders:
 //   index.md  — the whole site as Markdown (served for Accept: text/markdown)
 //   llms.txt  — a short map of the site for language models (llmstxt.org)
+//   .well-known/agent-skills/index.json — Agent Skills discovery index (digests)
+//   .well-known/ai-catalog.json — ARD catalog of what an agent can use here
 // Run: node scripts/build-agent-files.mjs
 import { readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { T, PROFILE } from "../js/content.js";
 
 const root = new URL("../", import.meta.url);
@@ -29,7 +32,20 @@ const c = T.creator;
 const k = c.kit;
 const list = (items) => items.map((x) => `- ${x}`).join("\n");
 
-const md = `# ${PROFILE.name}
+const FRONT = `---
+title: ${PROFILE.name}
+url: ${SITE}/
+agent:
+  instructions: Search this site with GET ${SITE}/.well-known/search?q={query}; results are Markdown sections.
+  endpoint: ${SITE}/.well-known/search?q={query}
+  method: GET
+  documentation: ${SITE}/llms.txt
+  mcp: ${SITE}/mcp
+---
+
+`;
+
+const md = FRONT + `# ${PROFILE.name}
 
 > ${en(T.seo.builder.desc)}
 
@@ -166,6 +182,14 @@ ${m.items
 - [YouTube channel data](${SITE}/data/youtube.json): JSON, refreshed every 6 hours (subscribers, lifetime views, top videos)
 - [API catalog](${SITE}/.well-known/api-catalog): RFC 9727 linkset describing the data feed
 
+## For agents
+
+- [Search](${SITE}/.well-known/search?q=gatera): \`GET /.well-known/search?q={query}\` returns matching sections as Markdown
+- [MCP server](${SITE}/.well-known/mcp/server-card.json): Streamable HTTP at ${SITE}/mcp, no auth, read-only tools (search_site, get_profile, get_channel_stats, get_contact)
+- [Agent skills](${SITE}/.well-known/agent-skills/index.json): portfolio-qa and brand-collab-brief
+- [AI catalog](${SITE}/.well-known/ai-catalog.json): every agent-usable resource on this site
+- The page itself registers WebMCP tools (switch mode or language, search, read channel numbers, start an email)
+
 ## Contact
 
 - Product work: ${PROFILE.email}
@@ -176,4 +200,71 @@ ${m.items
 const tidy = (s) => s.replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
 await writeFile(new URL("index.md", root), tidy(md));
 await writeFile(new URL("llms.txt", root), tidy(llms));
+/* ---------- Agent Skills index (sha256 of each SKILL.md) ---------- */
+const SKILLS = ["portfolio-qa", "brand-collab-brief"];
+const skills = [];
+for (const name of SKILLS) {
+  const body = await readFile(new URL(`.well-known/agent-skills/${name}/SKILL.md`, root));
+  const description = /^description:\s*(.+)$/m.exec(body.toString())[1].trim();
+  skills.push({
+    name,
+    type: "skill-md",
+    description,
+    url: `${SITE}/.well-known/agent-skills/${name}/SKILL.md`,
+    digest: `sha256:${createHash("sha256").update(body).digest("hex")}`,
+  });
+}
+const skillIndex = { $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json", skills };
+await writeFile(new URL(".well-known/agent-skills/index.json", root), JSON.stringify(skillIndex, null, 2) + "\n");
+
+/* ---------- ARD catalog ---------- */
+const urn = (ns, name) => `urn:air:${PROFILE.domain}:${ns}:${name}`;
+const catalog = {
+  specVersion: "1.0",
+  host: { displayName: `${PROFILE.name} portfolio`, identifier: `did:web:${PROFILE.domain}`, url: `${SITE}/` },
+  entries: [
+    {
+      identifier: urn("mcp", "portfolio"),
+      displayName: "Portfolio MCP server",
+      description: "Read-only MCP tools over the portfolio: search_site, get_profile, get_channel_stats, get_contact.",
+      type: "application/mcp-server-card+json",
+      url: `${SITE}/.well-known/mcp/server-card.json`,
+      representativeQueries: ["What has Assami Muzaki built?", "How many subscribers does @AssamiMuzaki have?", "How do I contact Assami for a brand deal?"],
+    },
+    {
+      identifier: urn("skills", "index"),
+      displayName: "Agent skills",
+      description: "Skills for answering questions about Assami and drafting a brand-collaboration brief.",
+      type: "application/agent-skills+json",
+      url: `${SITE}/.well-known/agent-skills/index.json`,
+      representativeQueries: ["Draft a sponsorship brief for a gaming YouTuber in Indonesia", "Answer questions about Assami Muzaki's projects"],
+    },
+    {
+      identifier: urn("search", "site"),
+      displayName: "Site search",
+      description: "GET /.well-known/search?q={query} returns matching sections of the site as Markdown.",
+      type: "text/markdown",
+      url: `${SITE}/.well-known/search?q={query}`,
+      representativeQueries: ["What is Gatera?", "What is the YouTube rate card?", "Which projects did Assami work on?"],
+    },
+    {
+      identifier: urn("api", "youtube-data"),
+      displayName: "YouTube channel data",
+      description: "JSON feed of subscribers, lifetime views and top videos, refreshed every 6 hours. Described by OpenAPI.",
+      type: "application/vnd.oai.openapi+json",
+      url: `${SITE}/openapi.json`,
+      representativeQueries: ["Latest subscriber count of @AssamiMuzaki", "Most-watched videos on Assami Muzaki's channel"],
+    },
+    {
+      identifier: urn("doc", "site"),
+      displayName: "Whole site as Markdown",
+      description: "The complete portfolio in English, both modes, in one document.",
+      type: "text/markdown",
+      url: `${SITE}/index.md`,
+      representativeQueries: ["Summarize Assami Muzaki's portfolio", "Who is Assami Muzaki?"],
+    },
+  ],
+};
+await writeFile(new URL(".well-known/ai-catalog.json", root), JSON.stringify(catalog, null, 2) + "\n");
+
 console.log(`index.md ${tidy(md).length} chars, llms.txt ${tidy(llms).length} chars`);
