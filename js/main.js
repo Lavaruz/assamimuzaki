@@ -117,6 +117,7 @@ function renderMore() {
   const m = T.more;
   const num = (f) => (lang === "en" && f.en_n ? f.en_n : f.n);
   $("#b-proj").innerHTML = m.items
+    .filter((c) => !c.hidden)
     .map(
       (c) => `<li class="mini">
       <p class="pkind">${esc(L(c.kind))}</p>

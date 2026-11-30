@@ -325,8 +325,8 @@ export const T = {
     eyebrow: { id: "Proyek lain", en: "Other projects" },
     title: { id: "Di samping Gatera.", en: "Beside Gatera." },
     lead: {
-      id: "Sebuah game, alat pembuat game, ERP, dan platform komik. Ringkas di sini, detailnya bisa dibuka.",
-      en: "A game, a game-making tool, an ERP and a comic platform. Short here, with details one click away.",
+      id: "Sebuah game, alat pembuat game, dan ERP. Ringkas di sini, detailnya bisa dibuka.",
+      en: "A game, a game-making tool and an ERP. Short here, with details one click away.",
     },
     more: { id: "Detail", en: "Details" },
     items: [
@@ -403,6 +403,7 @@ export const T = {
         ],
       },
       {
+        hidden: true,
         name: { id: "Platform baca komik", en: "Comic reading platform" },
         kind: { id: "Uji arsitektur · Proyek sendiri", en: "Architecture testbed · Own project" },
         pitch: {

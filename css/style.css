@@ -470,7 +470,8 @@ html[data-mode=creator] .pillars li::before{filter:none}
 .band.compact{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
 .band.compact .sec-head{margin-bottom:clamp(20px,3vw,32px)}
 .band.compact .sec-head h2{font-size:clamp(26px,3vw,36px)}
-.mini-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.mini-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:1000px){.mini-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mini{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;color:var(--muted)}
 .mini h3{font-size:18px;color:var(--fg);letter-spacing:-.02em;margin:2px 0 6px}
 .mpitch{font-size:14.5px;line-height:1.55}
