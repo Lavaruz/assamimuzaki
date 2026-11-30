@@ -65,7 +65,6 @@ export const T = {
     builder: [
       { href: "#b-about", t: { id: "Tentang", en: "About" } },
       { href: "#b-gatera", t: { id: "Gatera", en: "Gatera" } },
-      { href: "#b-projects", t: { id: "Proyek", en: "Projects" } },
       { href: "#b-process", t: { id: "Cara kerja", en: "Process" } },
       { href: "#contact", t: { id: "Kontak", en: "Contact" } },
     ],
@@ -323,93 +322,121 @@ export const T = {
     },
   },
   more: {
-    eyebrow: { id: "Proyek lain", en: "More projects" },
-    title: { id: "Sebelum dan di samping Gatera.", en: "Before and beside Gatera." },
+    eyebrow: { id: "Proyek lain", en: "Other projects" },
+    title: { id: "Di samping Gatera.", en: "Beside Gatera." },
     lead: {
-      id: "Game, alat untuk pembuat game, ERP, portal magang, dan platform komik. Pasarnya berbeda, tapi pertanyaannya selalu sama: apa yang membuat orang mau kembali besok?",
-      en: "A game, a tool for game makers, an ERP, an internship portal and a comic platform. Different markets, same question every time: what makes someone come back tomorrow?",
+      id: "Sebuah game, alat pembuat game, ERP, dan platform komik. Ringkas di sini, detailnya bisa dibuka.",
+      en: "A game, a game-making tool, an ERP and a comic platform. Short here, with details one click away.",
     },
-    gnome: {
-      name: "Gnome, Line & Sinker",
-      kind: { id: "Game · Lav Studio", en: "Game · Lav Studio" },
-      pitch: {
-        id: "Game memancing santai yang dimainkan langsung di browser. Ketuk untuk melempar kail, hindari ubur-ubur, ranjau, dan jaring hantu saat tenggelam, lalu tangkap ikan sebanyak mungkin saat kail naik. Uangnya dipakai untuk upgrade, dan laut makin dalam makin aneh.",
-        en: "A chill fishing game that plays right in the browser. Tap to cast, dodge urchins, mines and ghost nets on the way down, then catch everything you can on the way up. The coins buy upgrades, and the deeper the sea, the stranger it gets.",
+    more: { id: "Detail", en: "Details" },
+    items: [
+      {
+        name: "Gnome, Line & Sinker",
+        kind: { id: "Game · Lav Studio", en: "Game · Lav Studio" },
+        pitch: {
+          id: "Game memancing santai yang dimainkan langsung di browser, dengan upgrade, bos, dan laut yang makin dalam makin aneh.",
+          en: "A chill fishing game that plays right in the browser, with upgrades, bosses and a sea that gets stranger the deeper you go.",
+        },
+        facts: [
+          { n: "79", id: "spesies ikan", en: "fish species" },
+          { n: "47", id: "node skill tree", en: "skill tree nodes" },
+          { n: "60", id: "achievement", en: "achievements" },
+        ],
+        detail: [
+          {
+            id: "Saya mengerjakan semuanya: desain game, keseimbangan angka yang diuji dengan simulasi bot, musik lo-fi yang dibuat oleh kode, dan rilis tanpa build step yang tetap jalan offline.",
+            en: "I made all of it: the game design, a number balance tested by a simulation bot, lo-fi music generated in code, and a no-build release that still plays offline.",
+          },
+        ],
+        stack: ["JavaScript", "Canvas", "Web Audio", "Cloudflare Workers", "D1"],
+        links: [{ t: { id: "Main di browser", en: "Play in the browser" }, u: "https://gnome.assamimuzaki.work" }],
       },
-      facts: [
-        { n: "79", id: "spesies ikan, 5 bos penjaga", en: "fish species, 5 guardian bosses" },
-        { n: "47", id: "node skill tree, 6 cabang", en: "node skill tree, 6 branches" },
-        { n: "60", id: "achievement & Fishdex", en: "achievements & a Fishdex" },
-      ],
-      notes: {
-        id: "Saya mengerjakan semuanya: desain game, keseimbangan angka yang diuji dengan simulasi bot, musik lo-fi yang dibuat oleh kode, dan rilis tanpa build step yang tetap jalan offline.",
-        en: "I made all of it: the game design, a number balance tested by a simulation bot, lo-fi music generated in code, and a no-build release that still plays offline.",
-      },
-      stack: ["JavaScript", "Canvas", "Web Audio", "Cloudflare Workers", "D1"],
-      play: { id: "Main di browser", en: "Play in the browser" },
-      url: "https://gnome.assamimuzaki.work",
-      alt: { id: "Menu utama Gnome, Line & Sinker: gnome di atas perahu dengan laut penuh ikan", en: "Gnome, Line & Sinker main menu: a gnome on a boat over a sea full of fish" },
-    },
-    cards: [
       {
         name: "Melon Editor",
         kind: { id: "Alat pembuat game · Melon Gaming", en: "Game-making tool · Melon Gaming" },
         pitch: {
-          id: "Editor game tanpa koding yang berjalan di browser, dibangun di atas engine open-source melonJS. Saya membangun editornya: susun level dengan drag-and-drop, atur logika dengan blok visual, tambahkan efek, lalu ekspor ke Web, Android, dan PC.",
-          en: "A no-code game editor that runs in the browser, built on the open-source melonJS engine. I built the editor: drag-and-drop levels, logic in visual blocks, effects and shaders, then export to Web, Android and PC.",
+          id: "Editor game tanpa koding di browser, dibangun di atas engine open-source melonJS. Saya membangun editornya.",
+          en: "A no-code game editor in the browser, built on the open-source melonJS engine. I built the editor.",
         },
         facts: [
           { n: "10K+", id: "kreator", en: "creators" },
           { n: "2K+", id: "game dibuat", en: "games made" },
         ],
+        detail: [
+          {
+            id: "Susun level dengan drag-and-drop, atur logika dengan blok visual, tambahkan efek dan shader, lalu ekspor ke Web, Android, dan PC.",
+            en: "Drag-and-drop levels, logic in visual blocks, effects and shaders, then export to Web, Android and PC.",
+          },
+        ],
         stack: ["melonJS", "JavaScript", "Blockly", "WebGL"],
         links: [
           { t: { id: "Buka editor", en: "Open the editor" }, u: "https://editor.melongaming.com/" },
-          { t: { id: "melonJS di GitHub", en: "melonJS on GitHub" }, u: "https://github.com/melonjs" },
+          { t: { id: "melonJS", en: "melonJS" }, u: "https://melonjs.org/" },
+          { t: { id: "GitHub", en: "GitHub" }, u: "https://github.com/melonjs" },
         ],
-        art: "melon",
       },
       {
         name: "Nova",
         kind: { id: "ERP · HashMicro", en: "ERP · HashMicro" },
         pitch: {
-          id: "Aplikasi ERP dari HashMicro, penyedia ERP yang dipakai ribuan perusahaan di Asia Pasifik untuk penjualan, stok, akuntansi, pembelian, sampai SDM. Di sini saya belajar membangun untuk bisnis, di mana satu angka yang salah berarti laporan yang salah.",
-          en: "HashMicro's ERP app, from a provider thousands of companies across Asia-Pacific run their sales, inventory, accounting, procurement and HR on. It taught me to build for businesses, where one wrong number means a wrong report.",
+          id: "Nova adalah aplikasi ERP milik HashMicro, perusahaan software ERP dari Singapura. Saya ikut mengembangkannya bersama tim HashMicro.",
+          en: "Nova is the ERP app of HashMicro, an ERP software company from Singapore. I worked on it with the HashMicro team.",
         },
         facts: [
           { n: "3.000+", en_n: "3,000+", id: "perusahaan", en: "companies" },
           { n: "300 rb+", en_n: "300K+", id: "pengguna harian", en: "daily users" },
         ],
+        detail: [
+          {
+            id: "HashMicro berdiri pada 2015 di Singapura, dengan kantor di Indonesia, Malaysia, Filipina, dan Australia. Perusahaan di Asia Pasifik memakainya untuk menjalankan penjualan, stok, akuntansi, pembelian, produksi, CRM, sampai SDM dalam satu sistem.",
+            en: "HashMicro was founded in 2015 in Singapore and has offices in Indonesia, Malaysia, the Philippines and Australia. Companies across Asia-Pacific run sales, inventory, accounting, procurement, manufacturing, CRM and HR on it in one system.",
+          },
+          {
+            id: "Nova adalah wajah baru ERP itu, yang dibuka dari browser. Di sini saya belajar membangun untuk bisnis, di mana satu angka yang salah berarti laporan yang salah.",
+            en: "Nova is that ERP's new face, opened in the browser. It taught me to build for businesses, where one wrong number means a wrong report.",
+          },
+        ],
         stack: ["ERP", "Web app", "B2B"],
-        links: [{ t: { id: "Lihat Nova", en: "See Nova" }, u: "https://nova.hashmicro.com/login" }],
-        art: "nova",
+        links: [
+          { t: { id: "HashMicro", en: "HashMicro" }, u: "https://www.hashmicro.com/" },
+          { t: { id: "Nova", en: "Nova" }, u: "https://nova.hashmicro.com/login" },
+        ],
       },
       {
-        name: "Hup Magang",
-        kind: { id: "Portal magang · Hup Indonesia", en: "Internship portal · Hup Indonesia" },
+        name: { id: "Platform baca komik 18+", en: "18+ comic reading platform" },
+        kind: { id: "Produk konten · Proyek sendiri", en: "Content product · Own project" },
         pitch: {
-          id: "Portal yang mempertemukan mahasiswa dengan perusahaan yang membuka magang. Pelamar masuk dengan Google, mengisi profil sekali, lalu melacak setiap lamaran dari Menunggu sampai Tawaran.",
-          en: "A portal that matches students with companies offering internships. Applicants sign in with Google, fill in a profile once, then follow every application from Waiting to Offer.",
+          id: "Platform baca komik dewasa berbahasa Indonesia yang saya bangun dan jalankan sendiri, dari nol sampai ratusan ribu pembaca tanpa iklan berbayar.",
+          en: "An Indonesian adult comic reading platform I built and run myself, from zero to hundreds of thousands of readers without paid ads.",
         },
-        facts: [],
-        stack: ["TypeScript", "Express", "Sequelize", "MySQL", "Tailwind"],
-        links: [{ t: { id: "Kode di GitHub", en: "Code on GitHub" }, u: "https://github.com/Hup-Indonesia/api-magang-portal" }],
-        art: "hup",
-      },
-      {
-        name: { id: "Platform baca komik", en: "Comic reading platform" },
-        kind: { id: "Produk konten · Proyek sendiri", en: "Content product · Side project" },
-        pitch: {
-          id: "Situs baca komik lengkap yang saya bangun dari nol: pembaca yang nyaman di ponsel, jelajah per genre, bookmark dan riwayat baca, login Google, komentar, CMS admin, dan blog untuk SEO. Katalognya diisi otomatis oleh pipeline berbasis antrean.",
-          en: "A full comic reading site I built from scratch: a phone-friendly reader, browsing by genre, bookmarks and reading history, Google sign-in, comments, an admin CMS and an SEO blog. The catalogue fills itself through a queue-based ingest pipeline.",
-        },
-        facts: [],
+        facts: [
+          { n: "300 rb+", en_n: "300K+", id: "pengguna unik dalam 2 bulan", en: "unique users in 2 months" },
+          { n: "1 jt+", en_n: "1M+", id: "page view per bulan", en: "monthly page views" },
+        ],
+        detail: [
+          {
+            id: "Masalahnya sederhana: situs sejenis penuh iklan agresif yang mengusir pembaca. Jadi saya membangun yang nyaman dibaca, dengan iklan yang tidak mengganggu. Audiensnya berusia 18 sampai 34 tahun, penggemar anime, manga, dan game.",
+            en: "The problem was simple: similar sites are full of aggressive ads that drive readers away. So I built one that is comfortable to read, with ads that stay out of the way. The audience is 18 to 34, fans of anime, manga and games.",
+          },
+          {
+            id: "Pertumbuhannya organik. Pada Juni 2025 ada 100+ pengguna mingguan dan 50+ judul. Pada Januari 2026 angkanya 300 rb+ pengguna unik dalam dua bulan dan 1 jt+ page view per bulan, tercatat di Google Analytics.",
+            en: "The growth was organic. In June 2025 it had 100+ weekly users and 50+ titles. By January 2026 it had 300K+ unique users over two months and 1M+ page views a month, tracked in Google Analytics.",
+          },
+          {
+            id: "Saya juga merancang format iklannya sendiri: sticky text bar di bawah navigasi, banner 720×90 dan 970×250, serta smart trigger yang baru muncul setelah pembaca menyelesaikan tiga chapter, lalu tertutup sendiri.",
+            en: "I also designed its own ad formats: a sticky text bar under the navigation, 720×90 and 970×250 banners, and a smart trigger that only appears after a reader finishes three chapters, then closes itself.",
+          },
+          {
+            id: "Di balik layar: pembaca yang nyaman di ponsel, jelajah per genre, bookmark dan riwayat baca, login Google, komentar, CMS admin, blog untuk SEO, dan pipeline berbasis antrean yang mengisi katalog otomatis.",
+            en: "Behind it: a phone-friendly reader, browsing by genre, bookmarks and reading history, Google sign-in, comments, an admin CMS, an SEO blog and a queue-based pipeline that fills the catalogue on its own.",
+          },
+        ],
         stack: ["Next.js", "Go", "Gin", "PostgreSQL", "Redis", "BullMQ", "Puppeteer", "S3"],
         links: [],
-        art: "comic",
       },
     ],
   },
+
   skills: [
     "TypeScript",
     "JavaScript",
