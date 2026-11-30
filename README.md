@@ -71,3 +71,7 @@ Setelah domain aktif: daftarkan `assamimuzaki.work` di [Google Search Console](h
 - `index.md` (the whole site as Markdown) and `llms.txt` are built by `node scripts/build-agent-files.mjs` and rebuilt by the YouTube data workflow.
 - `.well-known/api-catalog` (RFC 9727) and `openapi.json` describe the one data feed, `data/youtube.json`.
 - GitHub Pages cannot set headers, so `cloudflare/worker.js` adds the homepage `Link` headers, answers `Accept: text/markdown` with `index.md`, and serves the catalog as `application/linkset+json`. Deploy it with `npx wrangler deploy` from `cloudflare/` (the DNS records must be proxied).
+- The Worker also serves **Search for Agents** at `/.well-known/search?q=` (Markdown sections of `index.md`) and a read-only **MCP server** at `/mcp` (Streamable HTTP, no auth: `search_site`, `get_profile`, `get_channel_stats`, `get_contact`), described by `.well-known/mcp/server-card.json`.
+- `.well-known/agent-skills/` holds two skills (`portfolio-qa`, `brand-collab-brief`); their `index.json` and the ARD catalog `.well-known/ai-catalog.json` are written by the same build script. robots.txt points at the catalog with `Agentmap:`.
+- `js/webmcp.js` registers the page's own actions as WebMCP tools in browsers that support it; the contact form carries the declarative `toolname` attributes.
+- DNS-AID (SVCB records under `_agents`, signed with DNSSEC) is configured in Cloudflare DNS, not in this repo. Authentication items (OAuth discovery, protected-resource metadata, auth.md) do not apply: nothing here needs a login.
