@@ -101,7 +101,7 @@ function renderHero() {
       <p class="role">${esc(L(h.role))}</p>
       <p class="lead">${esc(L(h.lead))}</p>
       <div class="ctas">${primary}</div>
-      <ul class="hero-stats">${h.stats.map((s) => `<li><b>${esc(s.n)}</b><span>${esc(L(s))}</span></li>`).join("")}</ul>`;
+      <ul class="hero-stats">${h.stats.map((s) => `<li><b>${esc(lang === "en" && s.en_n ? s.en_n : s.n)}</b><span>${esc(L(s))}</span></li>`).join("")}</ul>`;
   }
   $("#hero-pill").innerHTML = `<span class="dot" aria-hidden="true"></span>${esc(L(T.hero[mode].status))}`;
   const tag = T.hero[mode].tag;
@@ -345,7 +345,25 @@ async function loadYouTube() {
     const set = (i, v) => {
       if (Number.isFinite(v) && v > 0) c.kpis[i].v = v;
     };
-    set(0, j.subscribers);
+    // The public API rounds subscribers to three significant figures (14,352 -> 14,300).
+    // Keep the exact Studio number while it still rounds to what the API reports.
+    const sig3 = (v) => {
+      const u = 10 ** Math.max(0, Math.floor(Math.log10(v)) - 2);
+      return Math.floor(v / u) * u;
+    };
+    if (Number.isFinite(j.subscribers) && j.subscribers > 0 && sig3(c.kpis[0].v) !== j.subscribers) set(0, j.subscribers);
+    if (Number.isFinite(j.totalViews) && j.totalViews > 0) {
+      const f = (l) => new Intl.NumberFormat(l, { notation: "compact", maximumFractionDigits: 1 }).format(j.totalViews);
+      const idN = f("id-ID");
+      const enN = f("en-US");
+      const hs = T.hero.creator.stats[1];
+      hs.n = idN;
+      hs.en_n = enN;
+      c.kit.life[0].n = idN;
+      c.kit.life[0].en_n = enN;
+    }
+    const subsN = (l) => `${new Intl.NumberFormat(l, { notation: "compact", maximumFractionDigits: 0 }).format(Math.floor(c.kpis[0].v / 1000) * 1000)}+`;
+    T.hero.creator.stats[0].n = subsN("en-US");
     set(1, j.views28d);
     set(2, j.watchHours28d);
     set(3, j.monthlyViewers);
@@ -366,10 +384,17 @@ async function loadYouTube() {
       }));
     if (j.updatedAt) {
       const d = new Date(j.updatedAt);
-      c.asOf = {
-        id: `Angka channel diperbarui otomatis dari YouTube, terakhir ${d.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" })} WIB · profil penonton dari YouTube Studio, Nov 2026`,
-        en: `Channel numbers refresh automatically from YouTube, last ${d.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" })} WIB · audience profile from YouTube Studio, Nov 2026`,
-      };
+      const at = (l) => d.toLocaleString(l, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" });
+      const live28 = Number.isFinite(j.views28d);
+      c.asOf = live28
+        ? {
+            id: `Angka channel diperbarui otomatis dari YouTube, terakhir ${at("id-ID")} WIB · profil penonton dari YouTube Studio, Nov 2026`,
+            en: `Channel numbers refresh automatically from YouTube, last ${at("en-US")} WIB · audience profile from YouTube Studio, Nov 2026`,
+          }
+        : {
+            id: `Subscriber, total tayangan, dan video populer diperbarui otomatis, terakhir ${at("id-ID")} WIB · angka 28 hari dan profil penonton dari YouTube Studio, 28 Nov 2026`,
+            en: `Subscribers, lifetime views and top videos refresh automatically, last ${at("en-US")} WIB · 28-day numbers and audience profile from YouTube Studio, 28 Nov 2026`,
+          };
     }
     render();
   } catch {}
