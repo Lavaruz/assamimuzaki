@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "portfolio-qa",
+      "type": "skill-md",
+      "description": "Answer questions about Assami Muzaki — his work as a product builder (Gatera, Gnome, Melon Editor, Nova), his YouTube channel @AssamiMuzaki, his media kit and how to contact him — from the live site rather than from memory.",
+      "url": "https://assamimuzaki.work/.well-known/agent-skills/portfolio-qa/SKILL.md",
+      "digest": "sha256:62d843be0ed74b4106e3b0ab3849eaab2692367ccc759756ba4c3487b1b74913"
+    },
+    {
+      "name": "brand-collab-brief",
+      "type": "skill-md",
+      "description": "Draft a brand-collaboration brief for Assami Muzaki's YouTube channel (@AssamiMuzaki, Indonesian gaming and tech) using the live media kit, then hand it to the person to send by email.",
+      "url": "https://assamimuzaki.work/.well-known/agent-skills/brand-collab-brief/SKILL.md",
+      "digest": "sha256:a4ced36f0bad25be1cab401cddd20323f9881fbb25e60f512d797d5d64feb83f"
+    }
+  ]
+}

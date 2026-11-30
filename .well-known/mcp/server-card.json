@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "assamimuzaki-portfolio",
+    "title": "Assami Muzaki portfolio",
+    "version": "1.0.0"
+  },
+  "description": "Read-only tools over Assami Muzaki's portfolio: projects, Gatera, the @AssamiMuzaki YouTube channel, the media kit and contact details.",
+  "documentationUrl": "https://assamimuzaki.work/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://assamimuzaki.work/mcp"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": { "required": false },
+  "tools": [
+    { "name": "search_site", "description": "Search the portfolio and return matching sections as Markdown." },
+    { "name": "get_profile", "description": "Return the whole portfolio as one Markdown document." },
+    { "name": "get_channel_stats", "description": "Return subscribers, lifetime views and top videos of the YouTube channel." },
+    { "name": "get_contact", "description": "Return the product and brand-partnership contact details." }
+  ]
+}
