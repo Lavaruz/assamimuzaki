@@ -11,6 +11,8 @@ export const PROFILE = {
   name: "Assami Muzaki",
   title: "S.Kom",
   email: "halo@assamimuzaki.work",
+  businessEmail: "assamimuzaki.business@gmail.com",
+  instagram: "https://www.instagram.com/assamimuzaki",
   linkedin: "https://www.linkedin.com/in/assami-muzaki-1b2003191",
   youtube: "https://www.youtube.com/@assamimuzaki",
   youtubeChannelId: "UCmG5rOJOB-wdf7WBeoEMyLg",
@@ -100,12 +102,16 @@ export const T = {
       },
       body: [
         {
-          id: "Saya Assami. Saya lulus dari pesantren tanpa pernah mengoperasikan komputer, lalu belajar coding 30 menit sehari sampai menyelesaikan S.Kom Teknik Informatika.",
-          en: "I'm Assami. I left an Islamic boarding school without ever having used a computer, then coded 30 minutes a day until I finished a degree in Informatics.",
+          id: "Saya Assami, lulusan S.Kom Teknik Informatika yang menghabiskan hari di dua tempat: membangun produk digital, dan membuat video di YouTube. Keduanya berangkat dari pertanyaan yang sama: apa yang sebenarnya dibutuhkan orang di depan layar?",
+          en: "I'm Assami, an Informatics graduate (S.Kom) who spends his days in two places: building digital products and making videos on YouTube. Both start from the same question: what does the person in front of the screen actually need?",
         },
         {
-          id: "Sekarang saya membangun produk dari ujung ke ujung: duduk dengan pengguna, menulis spesifikasi, merancang layarnya, menulis kodenya, dan merilisnya. Satu kepala memegang semuanya, jadi tidak ada yang hilang di antara desain dan kode.",
-          en: "Now I build products end to end: sitting with users, writing the spec, designing the screens, writing the code and shipping it. One head holds all of it, so nothing gets lost between design and code.",
+          id: "Saya membangun produk dari ujung ke ujung: duduk dengan pengguna, menulis spesifikasi, merancang layarnya, menulis kodenya, dan merilisnya. Satu kepala memegang semuanya, jadi tidak ada yang hilang di antara desain dan kode.",
+          en: "I build products end to end: sitting with users, writing the spec, designing the screens, writing the code and shipping it. One head holds all of it, so nothing gets lost between design and code.",
+        },
+        {
+          id: "Karya utama saya adalah Gatera, sistem kerja untuk wedding organizer yang lahir dari lebih dari 100 spesifikasi tertulis. Dari YouTube saya belajar merebut perhatian di detik pertama, dan pelajaran itu saya bawa ke setiap layar yang saya rancang.",
+          en: "My main work is Gatera, an operating system for wedding organizers shaped by more than 100 written specs. YouTube taught me to earn attention in the first second, and I bring that lesson to every screen I design.",
         },
       ],
       pillars: [
@@ -216,36 +222,87 @@ export const T = {
       web: { id: "Kunjungi gatera.id", en: "Visit gatera.id" },
       ig: { id: "@gatera.app di Instagram", en: "@gatera.app on Instagram" },
     },
-    modules: [
-      {
-        k: { id: "Penjualan", en: "Sales" },
-        v: {
-          id: "Leads, paket, penawaran dengan revisi, dan tautan persetujuan untuk klien.",
-          en: "Leads, packages, versioned quotations and an approval link for clients.",
-        },
+    flow: {
+      t: { id: "Satu alur, dari pesan pertama sampai pembayaran terakhir.", en: "One flow, from the first message to the last payment." },
+      d: {
+        id: "Gatera mengikuti urutan kerja wedding organizer yang sebenarnya. Data yang diketik di satu tahap terbawa ke tahap berikutnya, jadi tidak ada yang diketik dua kali.",
+        en: "Gatera follows the order a wedding organizer actually works in. What is typed at one stage carries into the next, so nothing is typed twice.",
       },
-      {
-        k: { id: "Keuangan", en: "Finance" },
-        v: {
-          id: "Anggaran vendor, termin, bukti bayar, persetujuan biaya, dan laporan margin.",
-          en: "Vendor budgets, installments, payment proof, cost approvals and margin reports.",
+      stages: [
+        {
+          k: { id: "Prospek", en: "Leads" },
+          v: {
+            id: "Pipeline kanban, jadwal tindak lanjut, dan deteksi calon klien ganda.",
+            en: "A kanban pipeline, scheduled follow-ups and duplicate-lead detection.",
+          },
         },
-      },
-      {
-        k: { id: "Persiapan", en: "Planning" },
-        v: {
-          id: "Tugas tim, rundown, denah kursi, daftar tamu, dan RSVP.",
-          en: "Team tasks, run of show, seating, guest lists and RSVP.",
+        {
+          k: { id: "Penawaran", en: "Quotation" },
+          v: {
+            id: "Paket berkomponen, kandidat vendor, diskon berjenjang, revisi berversi, dan klien setuju lewat tautan.",
+            en: "Component packages, vendor candidates, tiered discounts, versioned revisions and client approval by link.",
+          },
         },
-      },
-      {
-        k: { id: "Hari H", en: "On the day" },
-        v: {
-          id: "Check-in tamu, absensi kru, dan rundown langsung dari ponsel.",
-          en: "Guest check-in, crew attendance and a live rundown from a phone.",
+        {
+          k: { id: "Kesepakatan", en: "Agreement" },
+          v: {
+            id: "MoU terisi otomatis dari template sendiri, siap diekspor ke PDF dan Word.",
+            en: "An MoU filled in from the WO's own template, exported to PDF and Word.",
+          },
         },
-      },
-    ],
+        {
+          k: { id: "Event", en: "Event" },
+          v: {
+            id: "Lead jadi event dalam satu klik, dengan termin dan DP yang ikut terbawa.",
+            en: "A lead becomes an event in one click, payment terms and deposit included.",
+          },
+        },
+        {
+          k: { id: "Eksekusi", en: "Execution" },
+          v: {
+            id: "Tugas tim, kru, rundown, daftar tamu, RSVP, denah kursi, lalu meja check-in di hari H.",
+            en: "Team tasks, crew, run of show, guest list, RSVP, seating, then the check-in desk on the day.",
+          },
+        },
+        {
+          k: { id: "Keuangan", en: "Money" },
+          v: {
+            id: "Termin klien dan vendor, PO yang masuk anggaran otomatis, bukti bayar, dan laporan margin.",
+            en: "Client and vendor installments, POs that feed the budget, payment proof and margin reports.",
+          },
+        },
+      ],
+      edge: [
+        {
+          k: { id: "Angka yang sepakat", en: "Numbers that agree" },
+          v: {
+            id: "Harga di penawaran, anggaran, dan tagihan klien adalah angka yang sama, bukan salinan.",
+            en: "The price on the quote, the budget and the client's bill is one number, not three copies.",
+          },
+        },
+        {
+          k: { id: "Persetujuan yang cerdas", en: "Smart approvals" },
+          v: {
+            id: "Biaya di atas batas menunggu Owner atau Finance; yang sudah disetujui klien lewat otomatis.",
+            en: "Costs over the limit wait for the owner or finance; what the client already agreed to goes through.",
+          },
+        },
+        {
+          k: { id: "Akses per peran", en: "Role-aware access" },
+          v: {
+            id: "Owner, koordinator, finance, dan kru melihat yang mereka butuhkan, diatur per peran dan per orang.",
+            en: "Owners, coordinators, finance and crew see what they need, set per role and per person.",
+          },
+        },
+        {
+          k: { id: "Portal pasangan", en: "Couple portal" },
+          v: {
+            id: "Pasangan melihat rundown, tagihan, dan persetujuan dari satu tautan, tanpa harus bertanya lewat WhatsApp.",
+            en: "Couples see their rundown, bill and approvals from one link, without asking over WhatsApp.",
+          },
+        },
+      ],
+    },
   },
   skills: [
     "TypeScript",
@@ -493,8 +550,5 @@ export const T = {
       id: "Aplikasi email Anda dibuka. Jika tidak, kirim ke alamat di samping.",
       en: "Your email app should open. If not, write to the address beside.",
     },
-  },
-  footer: {
-    made: { id: "Dirancang & dibangun sendiri dengan Three.js.", en: "Designed & built by hand with Three.js." },
   },
 };

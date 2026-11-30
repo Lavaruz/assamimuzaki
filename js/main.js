@@ -32,6 +32,9 @@ const likeIc =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10h4Zm0 0 4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/></svg>';
 const chatIc =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>';
+const mailFor = () => (mode === "creator" ? PROFILE.businessEmail : PROFILE.email);
+const liIcon =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.9v1.3a3.1 3.1 0 0 1 2.8-1.6c3 0 3.5 2 3.5 4.5V19Z"/></svg>';
 const arrow =
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 const ytIcon =
@@ -59,7 +62,17 @@ function render() {
   ];
   if (mode === "creator") soc.sort((a) => (a[0] === "YouTube" ? -1 : 0));
   else soc.sort((a) => (a[0].includes("Gatera") ? -1 : 0));
-  $("#socials").innerHTML = soc.map(([n, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(n)} ${arrow}</a></li>`).join("");
+  $("#socials").innerHTML = soc.map(([n, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)} ${arrow}</a></li>`).join("");
+  const mail = mailFor();
+  $("#mail-link").href = `mailto:${mail}`;
+  $("#mail-link").textContent = mail;
+  $("#foot-social").innerHTML = [
+    ["LinkedIn", PROFILE.linkedin, liIcon],
+    ["Instagram @assamimuzaki", PROFILE.instagram, igIcon],
+    ["YouTube @AssamiMuzaki", PROFILE.youtube, ytIcon],
+  ]
+    .map(([n, u, ic]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank" aria-label="${esc(n)}">${ic}<span>${esc(n.split(" ")[0])}</span></a></li>`)
+    .join("");
   $("#year").textContent = new Date().getFullYear();
   observeReveals();
 }
@@ -84,9 +97,9 @@ function renderHero() {
       <p class="role">${esc(L(h.role))}</p>
       <p class="lead">${esc(L(h.lead))}</p>
       <div class="ctas">${primary}</div>
-      <ul class="hero-stats">${h.stats.map((s) => `<li><b>${esc(s.n)}</b><span>${esc(L(s))}</span></li>`).join("")}</ul>
-      <p class="pill"><span class="dot" aria-hidden="true"></span>${esc(L(h.status))}</p>`;
+      <ul class="hero-stats">${h.stats.map((s) => `<li><b>${esc(s.n)}</b><span>${esc(L(s))}</span></li>`).join("")}</ul>`;
   }
+  $("#hero-pill").innerHTML = `<span class="dot" aria-hidden="true"></span>${esc(L(T.hero[mode].status))}`;
   const tag = T.hero[mode].tag;
   $("#hero-tag").innerHTML = `<b>${esc(tag.k)}</b><span>${esc(L(tag.v))}</span>`;
   const words = mode === "builder" ? T.skills : T.creator.popular.items.map((v) => v.title.replace(/[…,.]+$/, "").replace(/\s+\S*…$/, ""));
@@ -129,9 +142,11 @@ function renderBuilder() {
       <div class="mock-chip">✓ ${lang === "id" ? "Invoice terkirim" : "Invoice sent"}</div>
       <div class="mock-chip b">${lang === "id" ? "Run of show · 42 sesi" : "Run of show · 42 cues"}</div>
     </div>`;
-  $("#modules").innerHTML = T.projects.modules
-    .map((m, i) => `<li class="reveal"><span class="mnum">0${i + 1}</span><h3>${esc(L(m.k))}</h3><p>${esc(L(m.v))}</p></li>`)
+  const fl = T.projects.flow;
+  $("#gt-flow").innerHTML = fl.stages
+    .map((x, i) => `<li><span class="gt-n">${i + 1}</span><b>${esc(L(x.k))}</b><p>${esc(L(x.v))}</p></li>`)
     .join("");
+  $("#gt-edge").innerHTML = fl.edge.map((x) => `<li><b>${esc(L(x.k))}</b><p>${esc(L(x.v))}</p></li>`).join("");
 
   $("#b-steps").innerHTML = T.builder.process.steps
     .map(
@@ -381,7 +396,7 @@ function observeReveals() {
 $("#copy-mail").addEventListener("click", async (ev) => {
   const btn = ev.currentTarget;
   try {
-    await navigator.clipboard.writeText(PROFILE.email);
+    await navigator.clipboard.writeText(mailFor());
     btn.textContent = L(T.contact.copied);
   } catch {
     const s = getSelection(),
@@ -408,7 +423,7 @@ $("#contact-form").addEventListener("submit", (e) => {
   const [n, em, m] = fields.map((f) => f.value.trim());
   const subject = encodeURIComponent(`${L(T.contact[mode].subject)} ${n}`);
   const body = encodeURIComponent(`${m}\n\n— ${n} (${em})`);
-  location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+  location.href = `mailto:${mailFor()}?subject=${subject}&body=${body}`;
   $("#form-note").textContent = L(T.contact.sent);
 });
 

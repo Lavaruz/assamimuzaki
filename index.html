@@ -82,21 +82,18 @@
   <section class="hero" id="top" aria-labelledby="hero-name">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="switch-label" data-t="ui.switchLabel">See Assami as</p>
-        <div class="mode-switch lg" role="radiogroup" aria-label="Mode"><button type="button" role="radio" data-mode="builder" aria-checked="true" tabindex="0"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"></path><path d="m3 13 9 5 9-5"></path></svg><span><b>Product Builder</b><small data-t="ui.modes.builder.hint">Apps &amp; products</small></span></button><button type="button" role="radio" data-mode="creator" aria-checked="false" tabindex="-1"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="m10 9.5 4.5 2.5-4.5 2.5Z" fill="currentColor"></path></svg><span><b>Content Creator</b><small data-t="ui.modes.creator.hint">YouTube &amp; gaming</small></span></button><i class="thumb" aria-hidden="true"></i></div>
+        <p class="pill hero-pill" id="hero-pill"><span class="dot" aria-hidden="true"></span>Open to product projects</p>
         <h1 id="hero-name" class="hero-name">Assami Muzaki<span class="deg">, S.Kom</span></h1>
         <div class="hero-mode" data-only="builder" id="hero-builder">
       <p class="role">Product Builder</p>
       <p class="lead">I turn real problems into apps people use every day. I designed, coded and shipped Gatera, a platform for wedding organizers, on my own: web and Android, from idea to the people using it.</p>
       <div class="ctas"><a class="btn" href="#b-gatera">See Gatera</a><a class="btn btn-ghost" href="#contact">Talk about a product</a></div>
-      <ul class="hero-stats"><li><b>4</b><span>apps, one release</span></li><li><b>100+</b><span>written product specs</span></li><li><b>1</b><span>person, idea to launch</span></li></ul>
-      <p class="pill"><span class="dot" aria-hidden="true"></span>Open to product projects</p></div>
+      <ul class="hero-stats"><li><b>4</b><span>apps, one release</span></li><li><b>100+</b><span>written product specs</span></li><li><b>1</b><span>person, idea to launch</span></li></ul></div>
         <div class="hero-mode" data-only="creator" id="hero-creator">
       <p class="role">Content Creator</p>
       <p class="lead">I make Indonesian-language gaming videos fronted by a permanently confused unicorn. Absurd challenges, gacha and strategy, in long videos that 14 thousand subscribers watch to the end.</p>
       <div class="ctas"><a class="btn btn-yt" href="https://www.youtube.com/@assamimuzaki" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"></path><path fill="var(--yt-play,#fff)" d="m9.6 15.6 6.3-3.6-6.3-3.6Z"></path></svg>Watch on YouTube</a><a class="btn btn-ghost" href="#contact">Pitch a collab</a></div>
-      <ul class="hero-stats"><li><b>14K+</b><span>subscribers</span></li><li><b>345K</b><span>views / 28 days</span></li><li><b>22:45</b><span>average view duration</span></li></ul>
-      <p class="pill"><span class="dot" aria-hidden="true"></span>Open to brand collabs</p></div>
+      <ul class="hero-stats"><li><b>14K+</b><span>subscribers</span></li><li><b>345K</b><span>views / 28 days</span></li><li><b>22:45</b><span>average view duration</span></li></ul></div>
       </div>
       <figure class="hero-visual">
         <div class="portrait-card">
@@ -120,7 +117,7 @@
       <div class="about-main reveal">
         <p class="eyebrow" data-t="builder.about.eyebrow">About me</p>
         <h2 id="b-about-title" data-t="builder.about.title">I'd rather build the thing myself than wait for someone else to.</h2>
-        <div id="b-about-body" class="prose"><p>I'm Assami. I left an Islamic boarding school without ever having used a computer, then coded 30 minutes a day until I finished a degree in Informatics.</p><p>Now I build products end to end: sitting with users, writing the spec, designing the screens, writing the code and shipping it. One head holds all of it, so nothing gets lost between design and code.</p></div>
+        <div id="b-about-body" class="prose"><p>I'm Assami, an Informatics graduate (S.Kom) who spends his days in two places: building digital products and making videos on YouTube. Both start from the same question: what does the person in front of the screen actually need?</p><p>I build products end to end: sitting with users, writing the spec, designing the screens, writing the code and shipping it. One head holds all of it, so nothing gets lost between design and code.</p><p>My main work is Gatera, an operating system for wedding organizers shaped by more than 100 written specs. YouTube taught me to earn attention in the first second, and I bring that lesson to every screen I design.</p></div>
       </div>
       <ol class="pillars reveal" id="b-pillars"><li><b>Design</b><p>Flows, screens and words, written for the people using them.</p></li><li><b>Code</b><p>Frontend, backend, database and an Android app, one codebase.</p></li><li><b>Ship</b><p>Deployed myself, measured, and improved from what gets used.</p></li></ol>
     </div>
@@ -132,7 +129,8 @@
         <p class="eyebrow" data-t="projects.eyebrow">Main work</p>
         <h2 id="b-gatera-title" data-t="projects.title">Gatera, the operating system for wedding organizers.</h2>
       </div>
-      <article class="feature reveal" id="feature">
+      <div class="gatera reveal">
+        <article class="feature" id="feature">
     <div style="position:relative">
       <p class="tag">The product I build · Founder</p>
       <h3>Gatera</h3>
@@ -159,7 +157,15 @@
       <div class="mock-chip">✓ Invoice sent</div>
       <div class="mock-chip b">Run of show · 42 cues</div>
     </div></article>
-      <ul class="modules" id="modules"><li class="reveal"><span class="mnum">01</span><h3>Sales</h3><p>Leads, packages, versioned quotations and an approval link for clients.</p></li><li class="reveal"><span class="mnum">02</span><h3>Finance</h3><p>Vendor budgets, installments, payment proof, cost approvals and margin reports.</p></li><li class="reveal"><span class="mnum">03</span><h3>Planning</h3><p>Team tasks, run of show, seating, guest lists and RSVP.</p></li><li class="reveal"><span class="mnum">04</span><h3>On the day</h3><p>Guest check-in, crew attendance and a live rundown from a phone.</p></li></ul>
+        <div class="gt-body">
+          <div class="gt-head">
+            <h3 data-t="projects.flow.t">One flow, from the first message to the last payment.</h3>
+            <p data-t="projects.flow.d">Gatera follows the order a wedding organizer actually works in. What is typed at one stage carries into the next, so nothing is typed twice.</p>
+          </div>
+          <ol class="gt-flow" id="gt-flow"><li><span class="gt-n">1</span><b>Leads</b><p>A kanban pipeline, scheduled follow-ups and duplicate-lead detection.</p></li><li><span class="gt-n">2</span><b>Quotation</b><p>Component packages, vendor candidates, tiered discounts, versioned revisions and client approval by link.</p></li><li><span class="gt-n">3</span><b>Agreement</b><p>An MoU filled in from the WO's own template, exported to PDF and Word.</p></li><li><span class="gt-n">4</span><b>Event</b><p>A lead becomes an event in one click, payment terms and deposit included.</p></li><li><span class="gt-n">5</span><b>Execution</b><p>Team tasks, crew, run of show, guest list, RSVP, seating, then the check-in desk on the day.</p></li><li><span class="gt-n">6</span><b>Money</b><p>Client and vendor installments, POs that feed the budget, payment proof and margin reports.</p></li></ol>
+          <ul class="gt-edge" id="gt-edge"><li><b>Numbers that agree</b><p>The price on the quote, the budget and the client's bill is one number, not three copies.</p></li><li><b>Smart approvals</b><p>Costs over the limit wait for the owner or finance; what the client already agreed to goes through.</p></li><li><b>Role-aware access</b><p>Owners, coordinators, finance and crew see what they need, set per role and per person.</p></li><li><b>Couple portal</b><p>Couples see their rundown, bill and approvals from one link, without asking over WhatsApp.</p></li></ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -310,7 +316,7 @@
           <a class="mail" id="mail-link" href="mailto:halo@assamimuzaki.work">halo@assamimuzaki.work</a>
           <button class="btn btn-soft" type="button" id="copy-mail" data-t="contact.copy">Copy email</button>
         </div>
-        <ul class="socials" id="socials"><li><a href="https://www.instagram.com/gatera.app" rel="noopener">Instagram · Gatera <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li><li><a href="https://gatera.id" rel="noopener">Gatera <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li><li><a href="https://www.youtube.com/@assamimuzaki" rel="noopener">YouTube <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li><li><a href="https://www.linkedin.com/in/assami-muzaki-1b2003191" rel="noopener">LinkedIn <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li></ul>
+        <ul class="socials" id="socials"><li><a href="https://www.instagram.com/gatera.app" rel="noopener" target="_blank">Instagram · Gatera <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li><li><a href="https://gatera.id" rel="noopener" target="_blank">Gatera <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li><li><a href="https://www.youtube.com/@assamimuzaki" rel="noopener" target="_blank">YouTube <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li><li><a href="https://www.linkedin.com/in/assami-muzaki-1b2003191" rel="noopener" target="_blank">LinkedIn <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li></ul>
       </div>
       <form class="form reveal" id="contact-form" novalidate="">
         <label><span data-t="contact.name">Name</span><input id="f-name" name="name" autocomplete="name" required=""></label>
@@ -326,7 +332,7 @@
 <footer class="foot">
   <div class="wrap foot-row">
     <span>© <span id="year">2026</span> Assami Muzaki · assamimuzaki.work</span>
-    <span data-t="footer.made">Designed &amp; built by hand with Three.js.</span>
+    <ul class="foot-social" id="foot-social" aria-label="Social media"><li><a href="https://www.linkedin.com/in/assami-muzaki-1b2003191" rel="noopener" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.9v1.3a3.1 3.1 0 0 1 2.8-1.6c3 0 3.5 2 3.5 4.5V19Z"></path></svg><span>LinkedIn</span></a></li><li><a href="https://www.instagram.com/assamimuzaki" rel="noopener" target="_blank" aria-label="Instagram @assamimuzaki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg><span>Instagram</span></a></li><li><a href="https://www.youtube.com/@assamimuzaki" rel="noopener" target="_blank" aria-label="YouTube @AssamiMuzaki"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"></path><path fill="var(--yt-play,#fff)" d="m9.6 15.6 6.3-3.6-6.3-3.6Z"></path></svg><span>YouTube</span></a></li></ul>
   </div>
 </footer>
 
