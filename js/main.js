@@ -1,3 +1,4 @@
+import { registerWebMcp } from "./webmcp.js";
 import { T, PROFILE, DRAFT, MODES } from "./content.js";
 import { initHero } from "./hero.js";
 
@@ -315,6 +316,7 @@ function setMode(next, { scroll = true, focus = null } = {}) {
   if (document.startViewTransition && !reduced) {
     const vt = document.startViewTransition(apply);
     if (focus) vt.finished.then(() => focus.focus());
+    return vt.updateCallbackDone;
   } else {
     apply();
     focus?.focus();
@@ -439,14 +441,15 @@ const navObs = new IntersectionObserver(
 );
 for (const s of $$("main > section[id]")) navObs.observe(s);
 
-for (const b of $$("[data-lang]"))
-  b.addEventListener("click", () => {
-    lang = b.dataset.lang;
-    try {
-      localStorage.setItem("lang-v2", lang);
-    } catch {}
-    render();
-  });
+function setLang(next) {
+  if (!["en", "id"].includes(next)) return;
+  lang = next;
+  try {
+    localStorage.setItem("lang-v2", lang);
+  } catch {}
+  render();
+}
+for (const b of $$("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang));
 
 /* reveal */
 const revObs = new IntersectionObserver(
@@ -501,6 +504,21 @@ $("#contact-form").addEventListener("submit", (e) => {
 render();
 kpiObs.observe($("#yt-kpis"));
 loadYouTube();
+
+/* WebMCP: the page's own actions, offered to an in-browser agent */
+registerWebMcp({
+  setMode: (m) => setMode(m, { scroll: true }),
+  setLang,
+  getState: () => ({ mode, lang }),
+  draftMessage({ name, email, message }) {
+    $("#f-name").value = name || "";
+    $("#f-email").value = email || "";
+    $("#f-msg").value = message || "";
+    $("#contact").scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+    $("#f-msg").focus({ preventScroll: true });
+    return mailFor();
+  },
+});
 
 /* three.js hero */
 try {
