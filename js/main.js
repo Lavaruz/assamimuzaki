@@ -113,6 +113,7 @@ function renderHero() {
 const PROJ_ART = {
   melon: `<div class="pa pa-melon"><span class="b1">when tapped</span><span class="b2">move hero ↑ 40</span><span class="b3">play “jump”</span></div>`,
   nova: `<div class="pa pa-nova"><i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:54%"></i><i style="--h:86%"></i><i style="--h:72%"></i></div>`,
+  comic: `<div class="pa pa-comic"><i></i><i></i><i></i><i></i><i></i></div>`,
   hup: `<div class="pa pa-hup"><span>Waiting</span><span>Reviewed</span><span>Scheduled</span><span class="on">Offer</span></div>`,
 };
 
@@ -135,11 +136,11 @@ function renderMore() {
       (c, i) => `<li class="proj reveal" style="--d:${i * 80}ms">
       <div class="proj-art" aria-hidden="true">${PROJ_ART[c.art] || ""}</div>
       <p class="pkind">${esc(L(c.kind))}</p>
-      <h3>${esc(c.name)}</h3>
+      <h3>${esc(L(c.name))}</h3>
       <p>${esc(L(c.pitch))}</p>
-      ${c.facts.length ? `<ul class="pfacts">${c.facts.map((f) => `<li><b>${esc(f.n)}</b> ${esc(L(f))}</li>`).join("")}</ul>` : ""}
+      ${c.facts.length ? `<ul class="pfacts">${c.facts.map((f) => `<li><b>${esc(lang === "en" && f.en_n ? f.en_n : f.n)}</b> ${esc(L(f))}</li>`).join("")}</ul>` : ""}
       <ul class="stack">${c.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-      <div class="plinks">${c.links.map((l) => `<a href="${esc(l.u)}" rel="noopener" target="_blank">${esc(L(l.t))} ${arrow}</a>`).join("")}</div>
+      ${c.links.length ? "" : ""}<div class="plinks">${c.links.map((l) => `<a href="${esc(l.u)}" rel="noopener" target="_blank">${esc(L(l.t))} ${arrow}</a>`).join("")}</div>
     </li>`,
     )
     .join("");

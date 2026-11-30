@@ -310,8 +310,8 @@ export const T = {
     eyebrow: { id: "Proyek lain", en: "More projects" },
     title: { id: "Sebelum dan di samping Gatera.", en: "Before and beside Gatera." },
     lead: {
-      id: "Game, alat untuk pembuat game, ERP, dan portal magang. Pasarnya berbeda, tapi pertanyaannya selalu sama: apa yang membuat orang mau kembali besok?",
-      en: "A game, a tool for game makers, an ERP and an internship portal. Different markets, same question every time: what makes someone come back tomorrow?",
+      id: "Game, alat untuk pembuat game, ERP, portal magang, dan platform komik. Pasarnya berbeda, tapi pertanyaannya selalu sama: apa yang membuat orang mau kembali besok?",
+      en: "A game, a tool for game makers, an ERP, an internship portal and a comic platform. Different markets, same question every time: what makes someone come back tomorrow?",
     },
     gnome: {
       name: "Gnome, Line & Sinker",
@@ -355,13 +355,16 @@ export const T = {
       },
       {
         name: "Nova",
-        kind: { id: "Aplikasi bisnis · HashMicro", en: "Business app · HashMicro" },
+        kind: { id: "ERP · HashMicro", en: "ERP · HashMicro" },
         pitch: {
-          id: "Aplikasi web di ekosistem ERP HashMicro, salah satu penyedia ERP terbesar di Asia Tenggara. Pekerjaan ini mengajarkan saya membangun untuk perusahaan, di mana satu angka yang salah berarti laporan yang salah.",
-          en: "A web app in the ERP ecosystem of HashMicro, one of Southeast Asia's largest ERP providers. It taught me to build for businesses, where one wrong number means a wrong report.",
+          id: "Aplikasi ERP dari HashMicro, penyedia ERP yang dipakai ribuan perusahaan di Asia Pasifik untuk penjualan, stok, akuntansi, pembelian, sampai SDM. Di sini saya belajar membangun untuk bisnis, di mana satu angka yang salah berarti laporan yang salah.",
+          en: "HashMicro's ERP app, from a provider thousands of companies across Asia-Pacific run their sales, inventory, accounting, procurement and HR on. It taught me to build for businesses, where one wrong number means a wrong report.",
         },
-        facts: [],
-        stack: ["Web app", "ERP"],
+        facts: [
+          { n: "3.000+", en_n: "3,000+", id: "perusahaan", en: "companies" },
+          { n: "300 rb+", en_n: "300K+", id: "pengguna harian", en: "daily users" },
+        ],
+        stack: ["ERP", "Web app", "B2B"],
         links: [{ t: { id: "Lihat Nova", en: "See Nova" }, u: "https://nova.hashmicro.com/login" }],
         art: "nova",
       },
@@ -376,6 +379,18 @@ export const T = {
         stack: ["TypeScript", "Express", "Sequelize", "MySQL", "Tailwind"],
         links: [{ t: { id: "Kode di GitHub", en: "Code on GitHub" }, u: "https://github.com/Hup-Indonesia/api-magang-portal" }],
         art: "hup",
+      },
+      {
+        name: { id: "Platform baca komik", en: "Comic reading platform" },
+        kind: { id: "Produk konten · Proyek sendiri", en: "Content product · Side project" },
+        pitch: {
+          id: "Situs baca komik lengkap yang saya bangun dari nol: pembaca yang nyaman di ponsel, jelajah per genre, bookmark dan riwayat baca, login Google, komentar, CMS admin, dan blog untuk SEO. Katalognya diisi otomatis oleh pipeline berbasis antrean.",
+          en: "A full comic reading site I built from scratch: a phone-friendly reader, browsing by genre, bookmarks and reading history, Google sign-in, comments, an admin CMS and an SEO blog. The catalogue fills itself through a queue-based ingest pipeline.",
+        },
+        facts: [],
+        stack: ["Next.js", "Go", "Gin", "PostgreSQL", "Redis", "BullMQ", "Puppeteer", "S3"],
+        links: [],
+        art: "comic",
       },
     ],
   },
