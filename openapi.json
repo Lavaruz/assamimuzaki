@@ -1,0 +1,56 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Assami Muzaki: YouTube channel data",
+    "version": "1.0.0",
+    "summary": "A read-only static JSON feed of public YouTube channel numbers.",
+    "description": "Refreshed every 6 hours by a GitHub Actions job. No authentication, no rate limits beyond the host's. The figures are the channel's public numbers; the YouTube API rounds subscribers to three significant figures.",
+    "contact": { "name": "Assami Muzaki", "email": "halo@assamimuzaki.work", "url": "https://assamimuzaki.work" }
+  },
+  "servers": [{ "url": "https://assamimuzaki.work" }],
+  "paths": {
+    "/data/youtube.json": {
+      "get": {
+        "operationId": "getYouTubeData",
+        "summary": "Channel subscribers, lifetime views and the five most-watched videos",
+        "responses": {
+          "200": {
+            "description": "The latest snapshot",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ChannelData" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Video": {
+        "type": "object",
+        "required": ["id", "title", "views"],
+        "properties": {
+          "id": { "type": "string", "description": "YouTube video id" },
+          "title": { "type": "string" },
+          "views": { "type": "integer" },
+          "likes": { "type": "integer" },
+          "comments": { "type": "integer" },
+          "duration": { "type": "string", "examples": ["58:57"] },
+          "thumb": { "type": "string", "format": "uri" }
+        }
+      },
+      "ChannelData": {
+        "type": "object",
+        "required": ["updatedAt"],
+        "properties": {
+          "subscribers": { "type": "integer" },
+          "totalViews": { "type": "integer" },
+          "videoCount": { "type": "integer" },
+          "views28d": { "type": "integer", "description": "Present only when YouTube Analytics access is configured" },
+          "watchHours28d": { "type": "integer", "description": "Present only when YouTube Analytics access is configured" },
+          "subscribersGained28d": { "type": "integer", "description": "Present only when YouTube Analytics access is configured" },
+          "popular": { "type": "array", "items": { "$ref": "#/components/schemas/Video" }, "maxItems": 5 },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

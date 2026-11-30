@@ -1,0 +1,16 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://assamimuzaki.work/data/youtube.json",
+      "service-desc": [
+        { "href": "https://assamimuzaki.work/openapi.json", "type": "application/vnd.oai.openapi+json" }
+      ],
+      "service-doc": [
+        { "href": "https://assamimuzaki.work/llms.txt", "type": "text/plain" }
+      ],
+      "describedby": [
+        { "href": "https://assamimuzaki.work/index.md", "type": "text/markdown" }
+      ]
+    }
+  ]
+}
