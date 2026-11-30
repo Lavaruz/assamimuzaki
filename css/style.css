@@ -481,6 +481,7 @@ html[data-mode=creator] .pillars li::before{filter:none}
 .mmore p{margin-top:8px}
 .mmore .stack{margin-top:10px}.mmore .stack li{font-size:12px;padding:4px 9px}
 @media(max-width:700px){.mini-list{grid-template-columns:1fr}}
+@supports (grid-template-rows:subgrid){@media(min-width:701px){.mini-list{align-items:stretch;row-gap:12px}.mini{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;align-content:start}.mini .mmore{align-self:start}.mini .plinks{margin-top:0;align-self:end}}}
 .pfacts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13.5px}
 .pfacts b{color:var(--fg);font-size:15px}
 .plinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:12px}
