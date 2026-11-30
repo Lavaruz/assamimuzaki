@@ -1,6 +1,12 @@
 # assamimuzaki.work
 
-Portfolio Assami Muzaki: full-stack developer dan YouTube creator. Situs statis (HTML + CSS + Three.js lewat CDN), tanpa build step.
+Portfolio Assami Muzaki dalam dua mode: **Product Builder** (Gatera, cara kerja, toolkit) dan **Content Creator** (channel YouTube, video terpopuler, format, kolaborasi). Situs statis (HTML + CSS + Three.js lewat CDN), tanpa build step.
+
+## Dua mode
+
+- Pengunjung memilih mode lewat switch di hero atau di navbar. Foto hero berganti: foto Assami untuk Product Builder, maskot unicorn untuk Content Creator, dan tema ikut berganti (terang hijau / gelap merah).
+- Mode bisa ditautkan langsung: `https://assamimuzaki.work/?mode=creator` (cocok untuk bio YouTube) dan `?mode=builder` (cocok untuk LinkedIn). Tanpa parameter, mode terakhir pengunjung dipakai, bawaannya Product Builder.
+- Bagian khusus mode diberi atribut `data-only="builder|creator"` di `index.html`; semua bagian tetap ada di HTML sehingga mesin pencari membaca keduanya.
 
 ## Struktur
 
@@ -8,8 +14,8 @@ Portfolio Assami Muzaki: full-stack developer dan YouTube creator. Situs statis 
 |---|---|
 | `index.html` | Halaman, sudah berisi HTML hasil render (bahasa Inggris) untuk mesin pencari |
 | `js/content.js` | Semua teks, versi Indonesia dan Inggris |
-| `js/main.js` | Merender konten, ganti bahasa, data YouTube |
-| `js/hero.js` | Latar animasi 2D Three.js di hero |
+| `js/main.js` | Merender konten, switch mode, ganti bahasa, data YouTube |
+| `js/hero.js` | Latar animasi 2D Three.js di hero, berganti warna sesuai mode |
 | `data/youtube.json` | Angka channel terbaru, diisi otomatis oleh GitHub Action |
 | `scripts/` | `fetch-youtube.mjs` (ambil data YouTube), `prerender.mjs` (bake HTML) |
 
