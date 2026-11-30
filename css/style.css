@@ -103,6 +103,7 @@ html[data-mode=creator] .mode-switch .thumb{transform:translateX(100%)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--btn) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
 .hero-name{margin-top:22px;font-weight:800;font-size:clamp(44px,6.4vw,84px);line-height:1;letter-spacing:-.045em;color:var(--fg)}
 .hero-name .deg{font-size:.42em;letter-spacing:-.01em;color:var(--subtle);font-weight:700;white-space:nowrap}
+html[data-mode="creator"] .hero-name .deg{display:none}
 .role{font-weight:800;font-size:clamp(20px,1.9vw,26px);color:var(--brand);margin-top:14px;letter-spacing:-.02em}
 .lead{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:50ch;margin-top:12px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
