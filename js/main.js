@@ -266,10 +266,34 @@ function renderCreator() {
       .join("")}</ol>`;
 
   const k = c.collab;
+  const kit = c.kit;
+  const N = (x) => (lang === "en" && x.en_n ? x.en_n : x.n);
+  const mailto = `mailto:${PROFILE.businessEmail}?subject=${encodeURIComponent(L(k.subject))}`;
+  $("#kit-life").innerHTML = kit.life.map((x) => `<li><b>${esc(N(x))}</b><span>${esc(L(x))}</span></li>`).join("");
+  const se = kit.series;
+  $("#kit-series").innerHTML = `
+    <p class="kit-k">${esc(L(se.k))}</p>
+    <h3>${esc(se.t)}</h3>
+    <p class="kit-d">${esc(L(se.d))}</p>
+    <dl class="kit-stats">${se.stats.map((x) => `<div><dd>${esc(N(x))}</dd><dt>${esc(L(x))}</dt></div>`).join("")}</dl>`;
+  const re = kit.reach;
+  $("#kit-reach").innerHTML = `
+    <p class="kit-k">${esc(L(re.k))}</p>
+    <ul class="yt-ages kit-bars">${re.items.map((x, i) => `<li class="${i === 0 ? "top" : ""}"><span>${esc(L(x.k))}</span><i style="--w:${x.v}%"></i><b>${esc(pct(x.v))}</b></li>`).join("")}</ul>
+    <p class="yt-note">${esc(L(re.note))}</p>`;
+  const ra = kit.rate;
+  $("#kit-rate").innerHTML = `
+    <p class="kit-k">${esc(L(ra.k))}</p>
+    <p class="kit-from">${esc(L(ra.from))}</p>
+    <p class="kit-price"><b>${esc(ra.price)}</b><span>${esc(L(ra.per))}</span></p>
+    <p class="kit-note">${esc(L(ra.note))}</p>
+    <p class="kit-it">${esc(L(ra.incl.t))}</p>
+    <ul class="kit-incl">${ra.incl.items.map((x) => `<li>${esc(L(x))}</li>`).join("")}</ul>
+    <a class="btn btn-light" href="${esc(mailto)}">${esc(L(ra.cta))} ${arrow}</a>`;
   $("#yt-collab").innerHTML = `
     <img src="assets/yt-avatar.webp" alt="" width="256" height="256" loading="lazy">
-    <h3>${esc(L(k.t))}</h3>
-    <p>${esc(L(k.d))}</p>
+    <h3>${esc(L(kit.first.t))}</h3>
+    <p>${esc(L(kit.first.d))}</p>
     <a class="btn btn-light" href="#contact">${esc(L(k.cta))} ${arrow}</a>`;
 
   const f = c.formats;

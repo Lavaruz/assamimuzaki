@@ -57,6 +57,7 @@ export const T = {
       { href: "#c-channel", t: { id: "Channel", en: "Channel" } },
       { href: "#c-videos", t: { id: "Video", en: "Videos" } },
       { href: "#c-formats", t: { id: "Format", en: "Formats" } },
+      { href: "#c-kit", t: { id: "Media kit", en: "Media kit" } },
       { href: "#contact", t: { id: "Kolaborasi", en: "Collab" } },
     ],
   },
@@ -88,8 +89,8 @@ export const T = {
       cta2: { id: "Ajak kolaborasi", en: "Pitch a collab" },
       stats: [
         { n: "14K+", id: "subscriber", en: "subscribers" },
-        { n: "345K", id: "tayangan / 28 hari", en: "views / 28 days" },
-        { n: "22:45", id: "rata-rata durasi tonton", en: "average view duration" },
+        { n: "3,3M", id: "total tayangan", en: "lifetime views" },
+        { n: "20:34", id: "rata-rata durasi tonton", en: "average view duration" },
       ],
       tag: { k: "@AssamiMuzaki", v: { id: "Di YouTube sejak 2016", en: "On YouTube since 2016" } },
     },
@@ -418,7 +419,7 @@ export const T = {
     },
     kpis: [
       {
-        v: 14302,
+        v: 14352,
         fmt: "full",
         k: { id: "subscriber", en: "subscribers" },
         d: { id: "+424 dalam 28 hari", en: "+424 in 28 days" },
@@ -430,13 +431,13 @@ export const T = {
         d: { id: "28 hari terakhir", en: "last 28 days" },
       },
       {
-        v: 72700,
+        v: 72710,
         fmt: "compact",
         k: { id: "jam ditonton", en: "hours watched" },
         d: { id: "28 hari terakhir", en: "last 28 days" },
       },
       {
-        v: 26800,
+        v: 27041,
         fmt: "compact",
         k: { id: "penonton unik per bulan", en: "unique monthly viewers" },
         d: { id: "audiens bulanan", en: "monthly audience" },
@@ -445,25 +446,25 @@ export const T = {
     who: {
       t: { id: "Siapa yang menonton", en: "Who's watching" },
       big: [
-        { v: "91,4%", en_v: "91.4%", k: { id: "dari Indonesia", en: "in Indonesia" } },
+        { v: "96%", en_v: "96%", k: { id: "dari Indonesia", en: "in Indonesia" } },
         { v: "95,5%", en_v: "95.5%", k: { id: "laki-laki", en: "male" } },
       ],
       ageT: { id: "Usia penonton", en: "Viewer age" },
       ages: [
         ["13–17", 3.7],
-        ["18–24", 27.9],
+        ["18–24", 27.8],
         ["25–34", 57.6],
         ["35–44", 7.6],
-        ["45+", 3.2],
+        ["45+", 3.3],
       ],
     },
     how: {
       t: { id: "Cara mereka menonton", en: "How they watch" },
       devices: [
-        { k: { id: "Ponsel", en: "Phone" }, v: 73.6 },
+        { k: { id: "Ponsel", en: "Phone" }, v: 73.7 },
         { k: { id: "TV", en: "TV" }, v: 11.5 },
         { k: { id: "Komputer", en: "Computer" }, v: 10.3 },
-        { k: { id: "Tablet", en: "Tablet" }, v: 4.4 },
+        { k: { id: "Tablet", en: "Tablet" }, v: 4.5 },
       ],
       peakT: { id: "Jam paling ramai", en: "Busiest hours" },
       peak: { id: "18.00 – 00.00 WIB, setiap hari", en: "6 pm – midnight WIB, every day" },
@@ -472,17 +473,17 @@ export const T = {
     loyal: {
       t: { id: "Kenapa mereka kembali", en: "Why they come back" },
       mix: [
-        { k: { id: "Rutin", en: "Regular" }, v: 32.4 },
-        { k: { id: "Sesekali", en: "Casual" }, v: 51.6 },
-        { k: { id: "Baru", en: "New" }, v: 15.9 },
+        { k: { id: "Rutin", en: "Regular" }, v: 32.5 },
+        { k: { id: "Sesekali", en: "Casual" }, v: 51 },
+        { k: { id: "Baru", en: "New" }, v: 16.5 },
       ],
       mixNote: {
-        id: "84% penonton bulanan adalah penonton yang kembali.",
-        en: "84% of monthly viewers are returning viewers.",
+        id: "83,5% penonton bulanan adalah penonton yang kembali.",
+        en: "83.5% of monthly viewers are returning viewers.",
       },
       facts: [
-        { v: "10,5%", en_v: "10.5%", k: { id: "CTR thumbnail video terbaru", en: "thumbnail CTR, latest video" } },
-        { v: "22:45", k: { id: "rata-rata durasi tonton video terbaru", en: "average view duration, latest video" } },
+        { v: "7%", en_v: "7%", k: { id: "CTR thumbnail, 28 hari", en: "thumbnail CTR, 28 days" } },
+        { v: "20:34", k: { id: "rata-rata durasi tonton, 28 hari", en: "average view duration, 28 days" } },
         { v: "50,1%", en_v: "50.1%", k: { id: "jam tonton dari subscriber", en: "watch time from subscribers" } },
       ],
     },
@@ -561,8 +562,8 @@ export const T = {
         {
           k: { id: "Video panjang", en: "Long-form" },
           v: {
-            id: "Satu sampai dua jam per video, dan penonton tetap bertahan rata-rata 22 menit lebih.",
-            en: "One to two hours per video, and viewers still stay for more than 22 minutes on average.",
+            id: "Satu sampai dua jam per video, dan penonton tetap bertahan rata-rata 20 menit lebih.",
+            en: "One to two hours per video, and viewers still stay for more than 20 minutes on average.",
           },
           n: { id: "72,7 rb jam / 28 hari", en: "72.7K hours / 28 days" },
         },
@@ -585,11 +586,76 @@ export const T = {
         },
       ],
     },
+    kit: {
+      eyebrow: { id: "Media kit", en: "Media kit" },
+      title: { id: "Angka yang bisa Anda pegang sebelum brief pertama.", en: "Numbers you can hold before the first brief." },
+      lead: {
+        id: "Semua angka di halaman ini diambil langsung dari YouTube Studio, bukan perkiraan. Ini yang Anda dapat saat brand Anda masuk ke video saya.",
+        en: "Every number on this page comes straight from YouTube Studio, not an estimate. This is what your brand gets inside my videos.",
+      },
+      life: [
+        { n: "3,3 jt", en_n: "3.3M", id: "tayangan sepanjang waktu", en: "lifetime views" },
+        { n: "818 rb", en_n: "818K", id: "jam ditonton sepanjang waktu", en: "lifetime hours watched" },
+        { n: "2,25 jt", en_n: "2.25M", id: "tayangan thumbnail / 28 hari", en: "thumbnail impressions / 28 days" },
+        { n: "51 rb", en_n: "51K", id: "jangkauan unik / 28 hari", en: "unique reach / 28 days" },
+      ],
+      series: {
+        k: { id: "Seri unggulan", en: "Top series" },
+        t: "Booster Pack Heroes",
+        d: {
+          id: "Tiga episode dalam delapan hari, dan ketiganya masuk empat besar video paling ditonton bulan ini. Penonton bertahan rata-rata 30 menit per episode.",
+          en: "Three episodes in eight days, and all three made the month's top four. Viewers stayed an average of 30 minutes per episode.",
+        },
+        stats: [
+          { n: "68,6 rb", en_n: "68.6K", id: "tayangan, 3 episode", en: "views, 3 episodes" },
+          { n: "30:30", en_n: "30:30", id: "rata-rata durasi tonton", en: "average view duration" },
+        ],
+      },
+      reach: {
+        k: { id: "Dari mana penonton datang", en: "Where viewers come from" },
+        items: [
+          { k: { id: "Beranda YouTube", en: "YouTube home feed" }, v: 67.2 },
+          { k: { id: "Video yang disarankan", en: "Suggested videos" }, v: 14.6 },
+          { k: { id: "Halaman channel", en: "Channel page" }, v: 9.2 },
+          { k: { id: "Lainnya", en: "Other" }, v: 9 },
+        ],
+        note: {
+          id: "Dua pertiga penonton datang dari beranda YouTube: algoritma terus menyodorkan video saya ke penonton baru.",
+          en: "Two thirds of viewers arrive from the YouTube home feed: the algorithm keeps putting the videos in front of new people.",
+        },
+      },
+      rate: {
+        k: { id: "Rate card", en: "Rate card" },
+        from: { id: "Mulai dari", en: "Starting from" },
+        price: "Rp 1.000.000",
+        per: { id: "per video", en: "per video" },
+        cta: { id: "Kirim brief lewat email", en: "Email a brief" },
+        note: {
+          id: "Harga akhir mengikuti bentuk kolaborasi, durasi segmen, dan jumlah video. Kirim brief Anda, saya balas dengan penawaran.",
+          en: "The final price follows the format, segment length and number of videos. Send your brief and I'll reply with a quote.",
+        },
+        incl: {
+          t: { id: "Setiap kolaborasi termasuk", en: "Every collaboration includes" },
+          items: [
+            { id: "Naskah segmen dikirim untuk disetujui sebelum tayang", en: "The segment script sent for your approval before it goes live" },
+            { id: "Link brand di deskripsi dan komentar yang disematkan", en: "Your link in the description and a pinned comment" },
+            { id: "Laporan performa dari YouTube Studio setelah 7 dan 28 hari", en: "A YouTube Studio performance report after 7 and 28 days" },
+          ],
+        },
+      },
+      first: {
+        t: { id: "Jadilah brand partner pertama", en: "Be the first brand partner" },
+        d: {
+          id: "Channel ini belum pernah membawa sponsor. Brand Anda tidak berbagi panggung dengan sponsor lain, dan penonton yang setia belum jenuh iklan. Untuk sekarang saya fokus penuh di YouTube.",
+          en: "This channel has never carried a sponsor. Your brand won't share the stage with anyone else, and a loyal audience that isn't tired of ads yet. For now I'm fully focused on YouTube.",
+        },
+      },
+    },
     collab: {
       t: { id: "Menyasar gamer muda di Indonesia?", en: "Reaching young gamers in Indonesia?" },
       d: {
-        id: "85% penonton saya berusia 18–34 tahun, 95% laki-laki, dan 91% dari Indonesia. Saya terbuka untuk integrasi brand, review game, dan kolaborasi konten.",
-        en: "85% of my viewers are 18–34, 95% are male and 91% are in Indonesia. I'm open to brand integrations, game reviews and content collaborations.",
+        id: "85% penonton saya berusia 18–34 tahun, 95% laki-laki, dan 96% dari Indonesia. Saya terbuka untuk integrasi brand, review game, dan kolaborasi konten.",
+        en: "85% of my viewers are 18–34, 95% are male and 96% are in Indonesia. I'm open to brand integrations, game reviews and content collaborations.",
       },
       cta: { id: "Ajak kolaborasi", en: "Pitch a collab" },
       subject: { id: "Kolaborasi YouTube", en: "YouTube collaboration" },
