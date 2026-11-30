@@ -74,6 +74,9 @@ function render() {
   ]
     .map(([n, u, ic]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank" aria-label="${esc(n)}">${ic}<span>${esc(n.split(" ")[0])}</span></a></li>`)
     .join("");
+  const seo = T.seo[mode];
+  document.title = seo.title;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", L(seo.desc));
   $("#year").textContent = new Date().getFullYear();
   observeReveals();
 }

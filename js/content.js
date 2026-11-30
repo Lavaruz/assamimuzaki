@@ -25,6 +25,22 @@ export const PROFILE = {
 export const MODES = ["builder", "creator"];
 
 export const T = {
+  seo: {
+    builder: {
+      title: "Assami Muzaki | Product Builder & Gaming Content Creator",
+      desc: {
+        id: "Assami Muzaki, S.Kom: product builder di balik Gatera, sistem kerja untuk wedding organizer, dan YouTuber gaming dengan 14 rb+ subscriber. Proyek dan media kit.",
+        en: "Assami Muzaki, S.Kom: product builder behind Gatera, an OS for wedding organizers, and a gaming YouTuber with 14K+ subscribers. Projects and media kit.",
+      },
+    },
+    creator: {
+      title: "Assami Muzaki | Gaming Content Creator & Media Kit",
+      desc: {
+        id: "Channel YouTube gaming berbahasa Indonesia dengan 14 rb+ subscriber dan 3,3 jt tayangan. Data audiens, seri unggulan, dan rate card untuk brand.",
+        en: "An Indonesian gaming YouTube channel with 14K+ subscribers and 3.3M views. Audience data, top series and a rate card for brands.",
+      },
+    },
+  },
   ui: {
     switchLabel: { id: "Lihat Assami sebagai", en: "See Assami as" },
     modes: {

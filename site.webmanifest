@@ -1,13 +1,21 @@
 {
   "name": "Assami Muzaki",
   "short_name": "Assami",
-  "description": "Full-stack developer and YouTube creator.",
+  "description": "Product builder behind Gatera and gaming content creator.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#F7F9F8",
   "theme_color": "#FFFFFF",
   "icons": [
-    { "src": "/assets/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
-    { "src": "/assets/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+    {
+      "src": "/assets/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180"
+    }
   ]
 }
