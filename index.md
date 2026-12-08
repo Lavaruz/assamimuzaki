@@ -127,7 +127,7 @@ Channel: https://www.youtube.com/@assamimuzaki · On YouTube since 2016
 - 72.7K hours watched (last 28 days)
 - 27K unique monthly viewers (monthly audience)
 
-YouTube Studio data · last 28 days as of 28 Nov 2026. Subscribers, lifetime views and top videos last refreshed 2026-12-08T01:57:22.016Z.
+YouTube Studio data · last 28 days as of 28 Nov 2026. Subscribers, lifetime views and top videos last refreshed 2026-12-08T18:19:20.559Z.
 
 ### Who's watching
 
@@ -147,11 +147,11 @@ YouTube Studio data · last 28 days as of 28 Nov 2026. Subscribers, lifetime vie
 
 ### Most watched of all time
 
-1. [Aku GACHA PAHLAWAN dan Jadi JENDRAL TERKUAT!!](https://www.youtube.com/watch?v=fjViC1JLZ30): 113,339 views
-2. [Aku GACHA PASUKAN ORC, Untuk Lawan 1.000.000.000 Manusia!!](https://www.youtube.com/watch?v=ROp-LALC79A): 56,726 views
-3. [Aku MENCARI JARUM, di Tumpukan 4 JUTA JERAMI!!](https://www.youtube.com/watch?v=zV-UVlk07EA): 52,602 views
-4. [Aku 100% di Game JUALAN SERANGGA dan Jadi MILIARDER!!](https://www.youtube.com/watch?v=a6ewLLllfbc): 30,837 views
-5. [Aku Dapat JACKPOT dan Jadi MILIARDER!!](https://www.youtube.com/watch?v=VuwOKmo9K3I): 29,325 views
+1. [Aku GACHA PAHLAWAN dan Jadi JENDRAL TERKUAT!!](https://www.youtube.com/watch?v=fjViC1JLZ30): 113,346 views
+2. [Aku Memancing 1.000.000.000 Ikan HANYA DENGAN 1 PANCINGAN!!](https://www.youtube.com/watch?v=Yzaqi-eVwBc): 85,433 views
+3. [Aku GACHA PASUKAN ORC, Untuk Lawan 1.000.000.000 Manusia!!](https://www.youtube.com/watch?v=ROp-LALC79A): 56,783 views
+4. [Aku 100% di Game JUALAN SERANGGA dan Jadi MILIARDER!!](https://www.youtube.com/watch?v=a6ewLLllfbc): 30,843 views
+5. [Aku Dapat JACKPOT dan Jadi MILIARDER!!](https://www.youtube.com/watch?v=VuwOKmo9K3I): 29,331 views
 
 ### Media kit
 
