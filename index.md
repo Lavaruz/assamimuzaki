@@ -122,12 +122,12 @@ I make Indonesian-language gaming videos fronted by a permanently confused unico
 Channel: https://www.youtube.com/@assamimuzaki · On YouTube since 2016
 
 - 14,352 subscribers
-- 3.6M lifetime views
+- 3.7M lifetime views
 - 345K views (last 28 days)
 - 72.7K hours watched (last 28 days)
 - 27K unique monthly viewers (monthly audience)
 
-YouTube Studio data · last 28 days as of 28 Nov 2026. Subscribers, lifetime views and top videos last refreshed 2027-01-01T19:49:19.764Z.
+YouTube Studio data · last 28 days as of 28 Nov 2026. Subscribers, lifetime views and top videos last refreshed 2027-01-02T06:05:08.382Z.
 
 ### Who's watching
 
@@ -147,11 +147,11 @@ YouTube Studio data · last 28 days as of 28 Nov 2026. Subscribers, lifetime vie
 
 ### Most watched of all time
 
-1. [Aku GACHA PAHLAWAN dan Jadi JENDRAL TERKUAT!!](https://www.youtube.com/watch?v=fjViC1JLZ30): 113,493 views
-2. [Aku Memancing 1.000.000.000 Ikan HANYA DENGAN 1 PANCINGAN!!](https://www.youtube.com/watch?v=Yzaqi-eVwBc): 85,618 views
-3. [Aku GACHA PASUKAN ORC, Untuk Lawan 1.000.000.000 Manusia!!](https://www.youtube.com/watch?v=ROp-LALC79A): 58,151 views
-4. [Aku 100% di Game JUALAN SERANGGA dan Jadi MILIARDER!!](https://www.youtube.com/watch?v=a6ewLLllfbc): 31,043 views
-5. [Aku Dapat JACKPOT dan Jadi MILIARDER!!](https://www.youtube.com/watch?v=VuwOKmo9K3I): 29,406 views
+1. [Aku GACHA PAHLAWAN dan Jadi JENDRAL TERKUAT!!](https://www.youtube.com/watch?v=fjViC1JLZ30): 113,495 views
+2. [Aku Memancing 1.000.000.000 Ikan HANYA DENGAN 1 PANCINGAN!!](https://www.youtube.com/watch?v=Yzaqi-eVwBc): 85,623 views
+3. [Aku GACHA PASUKAN ORC, Untuk Lawan 1.000.000.000 Manusia!!](https://www.youtube.com/watch?v=ROp-LALC79A): 58,179 views
+4. [Aku 100% di Game JUALAN SERANGGA dan Jadi MILIARDER!!](https://www.youtube.com/watch?v=a6ewLLllfbc): 31,046 views
+5. [Aku Dapat JACKPOT dan Jadi MILIARDER!!](https://www.youtube.com/watch?v=VuwOKmo9K3I): 29,408 views
 
 ### Media kit
 
